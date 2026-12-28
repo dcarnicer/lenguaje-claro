@@ -68,6 +68,15 @@ class Revisor(unittest.TestCase):
         self.assertIn("sinónimos", reglas("Comprueba la clave.\n\nVerifica el correo.", "aviso"))
         self.assertEqual(reglas("Comprueba la clave.\n\nComprueba el correo."), [])
 
+    def test_distinto_de_no_es_exclamacion(self):
+        self.assertEqual(reglas("Se borran los registros con Status != New."), [])
+        self.assertIn("signos de apertura", reglas("Funciona!"))
+
+    def test_cuatro_cifras_sin_espacio(self):
+        self.assertIn("millares", reglas("Cuesta 9 200 € al año.", "aviso"))
+        for correcto in ("Cuesta 9200 € al año.", "Cuesta 12 500 € al año.", "Son 1 234 567 personas.", "Llama al 900 000 111."):
+            self.assertEqual(reglas(correcto), [])
+
     def test_siglas_sin_explicar(self):
         self.assertIn("siglas", reglas("Pide la TSE en la web.", "aviso"))
         self.assertEqual(reglas("Pide la tarjeta sanitaria europea (TSE). La TSE es gratis. Ocupa 5 MB en PDF."), [])

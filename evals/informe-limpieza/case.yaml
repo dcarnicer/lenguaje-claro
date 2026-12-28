@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: informe-limpieza
+expected_outcome: |
+  Un informe que recomienda Netalia, suma el material al coste actual y señala lo que falta para comparar bien.

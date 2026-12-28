@@ -211,10 +211,12 @@ def revisar(texto, reglas=None):
         for m in EMOJI.finditer(bloque):
             anotar("error", "emojis", base, bloque, m.start(), m.group(0), "elimínalo")
         for cierre, apertura in (("?", "¿"), ("!", "¡")):
-            if sin_citas.count(cierre) > sin_citas.count(apertura):
+            if sin_citas.replace("!=", "").count(cierre) > sin_citas.count(apertura):
                 anotar("error", "signos de apertura", base, bloque, bloque.find(cierre), bloque, f"falta {apertura}")
         for m in re.finditer(r"\b\d{1,3}(?:\.\d{3})+\b(?!\.\d)", sin_citas):
             anotar("aviso", "millares", base, bloque, m.start(), m.group(0), "separa los millares con espacio: 12 500")
+        for m in re.finditer(r"(?<!\d)(?<!\d\s)[1-9]\s\d{3}(?!\d|[\s.]\d)", sin_citas):
+            anotar("aviso", "millares", base, bloque, m.start(), m.group(0), "con cuatro cifras no hay espacio: 4500")
 
         if tipo == "título":
             resto = [p for p in PALABRA.findall(bloque)[1:] if len(p) > 3]

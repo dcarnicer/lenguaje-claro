@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: aviso-consulta
+expected_outcome: |
+  Un aviso que empieza por la dirección nueva y separa a los pacientes según su cita.

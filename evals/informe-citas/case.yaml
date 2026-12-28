@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: informe-citas
+expected_outcome: |
+  Un informe que recomienda Agendalia, compara los tres programas y separa lo confirmado de lo dudoso.

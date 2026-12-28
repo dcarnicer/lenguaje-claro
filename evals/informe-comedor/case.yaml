@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: informe-comedor
+expected_outcome: |
+  Un informe que recomienda Sabores del Valle, compara las tres opciones por curso y conserva la opinión contraria de la AMPA.

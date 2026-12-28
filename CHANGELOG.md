@@ -1,5 +1,28 @@
 # Cambios
 
+## 1.3.0 (28 de diciembre de 2026)
+
+Novedades:
+
+- **Informe que compara opciones:** una estructura propia, con el orden del resumen, las columnas de la tabla y lo que explica el párrafo.
+- **Decisión técnica:** una estructura para los registros de decisiones de arquitectura (los documentos ADR).
+- **Documentos con apartados propios:** al reescribirlos, se conservan los apartados, el orden y la numeración.
+- **Ejemplos:** uno de cada estructura nueva y otro más completo de un aviso con dos públicos.
+- **Revisor:** avisa si un número de cuatro cifras lleva espacio («9 200»).
+
+Cambios que afectan a los textos:
+
+- En una comparación, las razones para descartar una opción salen de las notas o de la tabla. No valen frases como «solo conviene si queremos gastar menos».
+- Si a una cifra de la tabla le falta algo, se dice en la propia celda.
+- Los siguientes pasos solo recogen tareas de las notas, la decisión y lo que depende de un plazo. Una duda no se convierte en una tarea.
+- Los avisos a socios o abonados llevan «tú»; los avisos a pacientes, «usted».
+- Un nombre de código va entre paréntesis la primera vez, detrás de las palabras que dicen qué es.
+- La forma corta de un nombre largo ya no se anuncia entre paréntesis.
+- Las siglas que el lector usa en su trabajo no se desarrollan.
+- Las oraciones cortas que dependen una de otra se unen.
+
+Corrección del revisor: ya no confunde `!=` con una exclamación sin abrir.
+
 ## 1.2.0 (28 de diciembre de 2026)
 
 Novedades:

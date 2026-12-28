@@ -114,6 +114,10 @@ Esta tabla es la única fuente del vocabulario: la lees tú y la aplica `scripts
 | no aplica; n/a | no se aplica | error |
 | template; templates | plantilla | error |
 | log; logs | registro (conserva «log» si «registro» ya nombra otra cosa) | aviso |
+| parking; parkings | aparcamiento | error |
+| tomará unos; tomará unas; tomaría unos; tomaría unas; toma tiempo; tomar tiempo; tomará tiempo; tomaría tiempo | llevar: «llevará unas 2 semanas» | aviso |
+| cache; caches; cacheo | la caché, las cachés | error |
+| welcome pack; welcome packs | paquete de bienvenida | error |
 | fix; fixes; hotfix | corrección | error |
 | fallback; workflow; workflows | alternativa, flujo de trabajo | aviso |
 | bug; bugs; issue; issues | error, incidencia | aviso |

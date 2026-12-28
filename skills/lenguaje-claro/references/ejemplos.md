@@ -110,7 +110,90 @@ la noche, porque podría ahorrar unos 3000 € al mes.
 
 «Podría» se mantiene: el original no da el ahorro por seguro. Después del texto se avisa: «Falta en el original: quién lo decide y cuándo».
 
-## 5. Una mala noticia
+## 5. Informe que compara opciones
+
+Antes:
+
+```text
+para dirección: fotocopiadora. la de ahora 1.900€/año entre contrato y reparaciones, 7
+averías este año. A: alquilar una nueva, 2.300€/año con reparaciones incluidas, instalarla
+150€. B: comprar una usada 1.500€, contrato 700€/año y reparaciones aparte, no hace color,
+la nueva sí y la de ahora también. yo alquilaría. la oferta del alquiler acaba el 20 de
+marzo. hay q medir si cabe en el archivo
+```
+
+Después:
+
+```text
+# Comparación de opciones para la fotocopiadora
+
+## Resumen
+
+Recomiendo alquilar una fotocopiadora nueva, porque el alquiler incluye las reparaciones
+y la actual ha tenido siete averías este año. Cuesta 2300 € al año, 400 € más que ahora,
+y 150 € una sola vez por instalarla. Hay que decidir como muy tarde el **20 de marzo**,
+porque ese día acaba la oferta. Antes hay que confirmar que cabe en el archivo.
+
+## El alquiler cuesta 400 € más al año que la fotocopiadora actual
+
+| Opción | Coste anual | Pago único | Primer año | Color |
+| --- | --- | --- | --- | --- |
+| Actual | 1900 € | No se aplica | 1900 € | Sí |
+| A: alquilar una nueva | 2300 € | 150 € | 2450 € | Sí |
+| B: comprar una usada | 700 €, sin las reparaciones | 1500 € | 2200 €, sin las reparaciones | No |
+
+Con el alquiler dejamos de pagar aparte las reparaciones, que ahora se suman al contrato.
+La usada cuesta menos el primer año, pero no imprime en color y sus reparaciones se pagan
+aparte.
+
+## Riesgos y dudas
+
+- No sabemos si la fotocopiadora nueva cabe en el archivo.
+- Falta saber cuánto costarían las reparaciones de la usada.
+
+## Siguientes pasos
+
+1. **[falta: quién]:** medir el archivo, [falta: fecha].
+2. **Dirección:** decidir la opción, como muy tarde el 20 de marzo.
+```
+
+## 6. Decisión técnica
+
+El original repite el motivo y usa los nombres de código como si fueran palabras. El texto nuevo dice qué es cada cosa y da su nombre una vez.
+
+Antes:
+
+```text
+Se adopta el uso de `MailDispatcherJob` para el envío asíncrono. `OrderService` llamaba
+a `SmtpClient` de forma síncrona, provocando timeouts en `OrderController` (el 4% de los
+pedidos en noviembre). Mediante `MailDispatcherJob` se evita que los timeouts de
+`SmtpClient` afecten a `OrderController`. NOTA: `MailDispatcherJob` no garantiza el orden
+de envío. Se descartó aumentar el timeout, ya que `OrderController` seguiría bloqueado.
+```
+
+Después:
+
+```text
+## Contexto
+
+Al guardar un pedido, el servicio de pedidos (`OrderService`) esperaba a que el servidor
+de correo (`SmtpClient`) enviara la confirmación. Si el correo tardaba, fallaba la
+pantalla de pedidos (`OrderController`). En noviembre falló el 4 % de los pedidos.
+
+## Decisión
+
+Una tarea en segundo plano (`MailDispatcherJob`) envía los correos. Así, el pedido se
+guarda aunque el correo tarde o falle. La tarea no garantiza que los correos salgan en
+orden.
+
+## Alternativas descartadas
+
+| Alternativa | Por qué se descartó |
+| --- | --- |
+| Aumentar el tiempo de espera | La pantalla de pedidos seguiría bloqueada. |
+```
+
+## 7. Una mala noticia
 
 La sanción va en la primera oración y los datos secundarios, al final. El original decía «habiendo usted devuelto fuera de plazo»: ahora se nombra el libro, no a la persona.
 
@@ -130,8 +213,8 @@ Después:
 ```text
 Asunto: Hemos suspendido su carné hasta el 30 de abril de 2026
 
-La Red Municipal de Bibliotecas (la red) ha suspendido su carné durante 15 días, hasta
-el 30 de abril de 2026. El motivo es que el libro B-2214 llegó fuera de plazo. Puede
+La Red Municipal de Bibliotecas ha suspendido su carné durante 15 días, hasta el 30 de
+abril de 2026. El motivo es que el libro B-2214 llegó fuera de plazo. Puede
 seguir usando las salas de lectura.
 
 Puede presentar alegaciones contra esta decisión en cualquier biblioteca de la red, como
@@ -143,14 +226,15 @@ Esta suspensión se basa en el artículo 9 del reglamento, aprobado en 2017.
 Puede sobrar: el año en que se aprobó el reglamento.
 ```
 
-## 6. Dos públicos
+## 8. Dos públicos
 
 Antes:
 
 ```text
 El martes 10 se cambia la cerradura del garaje. Los del turno de noche tienen que recoger
 la llave nueva en conserjería ese mismo martes y el resto el miércoles 11, y quien no
-tenga plaza no tiene que hacer nada.
+tenga plaza no tiene que hacer nada. La llave vieja deja de abrir el martes a las 8. El
+cambio lo paga la comunidad. Dudas a Luis, ext. 120.
 ```
 
 Después:
@@ -164,11 +248,20 @@ miércoles 11, salvo si trabajas en el turno de noche.
 Si trabajas en el turno de noche, recógela el mismo martes 10.
 
 Si no tienes plaza, no tienes que hacer nada.
+
+La llave vieja deja de abrir el martes a las 8:00.
+
+El cambio lo paga la comunidad.
+
+Si tienes dudas, llama a Luis, extensión 120.
+
+---
+Puede sobrar: quién paga el cambio.
 ```
 
 El público principal es «el resto», porque es el más numeroso de los que tienen que hacer algo.
 
-## 7. Oraciones sueltas
+## 9. Oraciones sueltas
 
 | Antes | Después | Motivo |
 | --- | --- | --- |
@@ -183,4 +276,5 @@ El público principal es «el resto», porque es el más numeroso de los que tie
 | Borra la carpeta. Atención: se pierden los informes. | Al borrar la carpeta se pierden los informes. Borra la carpeta. | La advertencia va antes y no se añade ningún consejo. |
 | Entra en la web con el código que recibirás por SMS. | Recibirás un código por SMS. Con ese código, entra en la web. | Lo conocido va antes que lo nuevo. |
 | Usted no firmó el formulario. | Falta la firma en el formulario. | Se nombra el fallo, no a la persona. |
+| Hay obras. El acceso está cerrado. Entra por el garaje. | Hay obras y el acceso está cerrado, así que entra por el garaje. | Las oraciones dependían una de otra. |
 | Revisa el fichero. Después, guarda el documento. | Revisa el archivo. Después, guarda el archivo. | Un concepto, un nombre. |
