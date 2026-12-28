@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: informe-incidencia
+expected_outcome: |
+  Un mensaje breve que empieza por el resultado y conserva todos los datos y las dudas.

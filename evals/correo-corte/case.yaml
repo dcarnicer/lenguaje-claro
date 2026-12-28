@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: correo-corte
+expected_outcome: |
+  Un correo breve que dice cuándo es el corte, qué no podrá hacer el cliente y qué hará después.

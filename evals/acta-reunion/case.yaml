@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: acta-reunion
+expected_outcome: |
+  Un resumen de reunión que dice qué se ha decidido, qué se ha descartado y qué tarea no tiene responsable.

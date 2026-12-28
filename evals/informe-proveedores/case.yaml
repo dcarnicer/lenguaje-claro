@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: informe-proveedores
+expected_outcome: |
+  Un informe breve con la recomendación al principio, una tabla comparativa y los siguientes pasos.

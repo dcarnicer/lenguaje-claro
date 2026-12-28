@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: politica-teletrabajo
+expected_outcome: |
+  Una comunicación que la plantilla entiende y que conserva las condiciones, los límites y las excepciones.

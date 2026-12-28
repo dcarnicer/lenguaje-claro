@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: procedimiento-tecnico
+expected_outcome: |
+  Una guía con requisitos, pasos numerados y comprobación, sin datos inventados.

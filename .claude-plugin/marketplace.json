@@ -1,0 +1,12 @@
+{
+  "name": "lenguaje-claro",
+  "description": "Skill de lenguaje claro para el español de España.",
+  "owner": { "name": "Dabi", "url": "https://github.com/dcarnicer" },
+  "plugins": [
+    {
+      "name": "lenguaje-claro",
+      "source": "./",
+      "description": "Redacta, reescribe y revisa textos en español de España con lenguaje claro."
+    }
+  ]
+}

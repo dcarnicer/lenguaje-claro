@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: aviso-administrativo
+expected_outcome: |
+  Un aviso con usted que dice qué enviar, cómo, hasta cuándo y qué pasa si no se envía.

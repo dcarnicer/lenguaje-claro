@@ -1,0 +1,30 @@
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.x"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Probar el revisor
+        run: python tests/test_revisar.py
+      - name: Revisar los documentos del proyecto
+        run: |
+          for f in README.md CONTRIBUTING.md CHANGELOG.md resultados/README.md \
+                   skills/lenguaje-claro/SKILL.md skills/lenguaje-claro/references/norma.md; do
+            echo "== $f"
+            python skills/lenguaje-claro/scripts/revisar.py "$f" || exit 1
+          done
