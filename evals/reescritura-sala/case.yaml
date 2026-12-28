@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: reescritura-sala
+expected_outcome: |
+  Unas condiciones con títulos por tema que conservan todos los requisitos, los plazos y las excepciones.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: informe-furgoneta
+expected_outcome: |
+  Un informe que recomienda el renting eléctrico, compara las tres opciones en una tabla y separa lo comprobado de lo que dice el vendedor.

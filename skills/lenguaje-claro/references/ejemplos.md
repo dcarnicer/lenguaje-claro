@@ -110,90 +110,7 @@ la noche, porque podría ahorrar unos 3000 € al mes.
 
 «Podría» se mantiene: el original no da el ahorro por seguro. Después del texto se avisa: «Falta en el original: quién lo decide y cuándo».
 
-## 5. Informe que compara opciones
-
-Antes:
-
-```text
-para dirección: fotocopiadora. la de ahora 1.900€/año entre contrato y reparaciones, 7
-averías este año. A: alquilar una nueva, 2.300€/año con reparaciones incluidas, instalarla
-150€. B: comprar una usada 1.500€, contrato 700€/año y reparaciones aparte, no hace color,
-la nueva sí y la de ahora también. yo alquilaría. la oferta del alquiler acaba el 20 de
-marzo. hay q medir si cabe en el archivo
-```
-
-Después:
-
-```text
-# Comparación de opciones para la fotocopiadora
-
-## Resumen
-
-Recomiendo alquilar una fotocopiadora nueva, porque el alquiler incluye las reparaciones
-y la actual ha tenido siete averías este año. Cuesta 2300 € al año, 400 € más que ahora,
-y 150 € una sola vez por instalarla. Hay que decidir como muy tarde el **20 de marzo**,
-porque ese día acaba la oferta. Antes hay que confirmar que cabe en el archivo.
-
-## El alquiler cuesta 400 € más al año que la fotocopiadora actual
-
-| Opción | Coste anual | Pago único | Primer año | Color |
-| --- | --- | --- | --- | --- |
-| Actual | 1900 € | No se aplica | 1900 € | Sí |
-| A: alquilar una nueva | 2300 € | 150 € | 2450 € | Sí |
-| B: comprar una usada | 700 €, sin las reparaciones | 1500 € | 2200 €, sin las reparaciones | No |
-
-Con el alquiler dejamos de pagar aparte las reparaciones, que ahora se suman al contrato.
-La usada cuesta menos el primer año, pero no imprime en color y sus reparaciones se pagan
-aparte.
-
-## Riesgos y dudas
-
-- No sabemos si la fotocopiadora nueva cabe en el archivo.
-- Falta saber cuánto costarían las reparaciones de la usada.
-
-## Siguientes pasos
-
-1. **[falta: quién]:** medir el archivo, [falta: fecha].
-2. **Dirección:** decidir la opción, como muy tarde el 20 de marzo.
-```
-
-## 6. Decisión técnica
-
-El original repite el motivo y usa los nombres de código como si fueran palabras. El texto nuevo dice qué es cada cosa y da su nombre una vez.
-
-Antes:
-
-```text
-Se adopta el uso de `MailDispatcherJob` para el envío asíncrono. `OrderService` llamaba
-a `SmtpClient` de forma síncrona, provocando timeouts en `OrderController` (el 4% de los
-pedidos en noviembre). Mediante `MailDispatcherJob` se evita que los timeouts de
-`SmtpClient` afecten a `OrderController`. NOTA: `MailDispatcherJob` no garantiza el orden
-de envío. Se descartó aumentar el timeout, ya que `OrderController` seguiría bloqueado.
-```
-
-Después:
-
-```text
-## Contexto
-
-Al guardar un pedido, el servicio de pedidos (`OrderService`) esperaba a que el servidor
-de correo (`SmtpClient`) enviara la confirmación. Si el correo tardaba, fallaba la
-pantalla de pedidos (`OrderController`). En noviembre falló el 4 % de los pedidos.
-
-## Decisión
-
-Una tarea en segundo plano (`MailDispatcherJob`) envía los correos. Así, el pedido se
-guarda aunque el correo tarde o falle. La tarea no garantiza que los correos salgan en
-orden.
-
-## Alternativas descartadas
-
-| Alternativa | Por qué se descartó |
-| --- | --- |
-| Aumentar el tiempo de espera | La pantalla de pedidos seguiría bloqueada. |
-```
-
-## 7. Una mala noticia
+## 5. Una mala noticia
 
 La sanción va en la primera oración y los datos secundarios, al final. El original decía «habiendo usted devuelto fuera de plazo»: ahora se nombra el libro, no a la persona.
 
@@ -214,8 +131,8 @@ Después:
 Asunto: Hemos suspendido su carné hasta el 30 de abril de 2026
 
 La Red Municipal de Bibliotecas ha suspendido su carné durante 15 días, hasta el 30 de
-abril de 2026. El motivo es que el libro B-2214 llegó fuera de plazo. Puede
-seguir usando las salas de lectura.
+abril de 2026. El motivo es que el libro B-2214 llegó fuera de plazo. Puede seguir usando
+las salas de lectura.
 
 Puede presentar alegaciones contra esta decisión en cualquier biblioteca de la red, como
 muy tarde el **22 de abril**.
@@ -226,15 +143,14 @@ Esta suspensión se basa en el artículo 9 del reglamento, aprobado en 2017.
 Puede sobrar: el año en que se aprobó el reglamento.
 ```
 
-## 8. Dos públicos
+## 6. Dos públicos
 
 Antes:
 
 ```text
 El martes 10 se cambia la cerradura del garaje. Los del turno de noche tienen que recoger
 la llave nueva en conserjería ese mismo martes y el resto el miércoles 11, y quien no
-tenga plaza no tiene que hacer nada. La llave vieja deja de abrir el martes a las 8. El
-cambio lo paga la comunidad. Dudas a Luis, ext. 120.
+tenga plaza no tiene que hacer nada.
 ```
 
 Después:
@@ -248,18 +164,82 @@ miércoles 11, salvo si trabajas en el turno de noche.
 Si trabajas en el turno de noche, recógela el mismo martes 10.
 
 Si no tienes plaza, no tienes que hacer nada.
-
-La llave vieja deja de abrir el martes a las 8:00.
-
-El cambio lo paga la comunidad.
-
-Si tienes dudas, llama a Luis, extensión 120.
-
----
-Puede sobrar: quién paga el cambio.
 ```
 
 El público principal es «el resto», porque es el más numeroso de los que tienen que hacer algo.
+
+## 7. Resumen de reunión
+
+Cada tema ocupa un solo elemento, con lo que se decidió, lo que se descartó y las condiciones.
+
+Antes:
+
+```text
+reunión del club de senderismo, 5 de marzo. excursión de primavera: se aprueba el 18 de
+abril, máx 40 personas, en autobús (en tren se descarta, no hay billetes de grupo). cuota
+sigue en 20€. taller de mapas: pendiente, hace falta un sitio. Marta pregunta en el centro
+cívico antes del 20 de marzo. próxima: 2 de abril 19:00, local del club
+```
+
+Después:
+
+```text
+# Reunión del 5 de marzo: excursión, cuota y taller de mapas
+
+## Resumen
+
+La excursión de primavera será el 18 de abril, en autobús y con 40 personas como máximo.
+La cuota sigue en 20 €.
+
+## Decisiones
+
+- **Excursión de primavera:** se aprueba para el 18 de abril, en autobús y con 40 personas
+  como máximo. Se descarta ir en tren, porque no hay billetes de grupo.
+- **Cuota:** se mantiene en 20 €.
+- **Taller de mapas:** queda pendiente, porque hace falta un sitio para hacerlo.
+
+## Tareas
+
+- **Marta:** preguntar en el centro cívico si hay sitio para el taller de mapas, antes del
+  20 de marzo.
+
+## Próxima reunión
+
+2 de abril, a las 19:00, en el local del club.
+```
+
+## 8. Condiciones
+
+Los títulos dicen qué va a encontrar el lector. La excepción va detrás de la regla.
+
+Antes:
+
+```text
+La garantía tendrá una vigencia de 24 meses desde la entrega del aparato, quedando excluidos
+los daños por golpes o humedad, salvo que el aparato estuviese certificado como resistente al
+agua. El cliente deberá comunicar la avería en los 15 días siguientes a su detección; la
+reparación se realizará en un plazo estimado de 10 días hábiles.
+```
+
+Después:
+
+```text
+## Cuánto dura la garantía
+
+La garantía dura 24 meses desde que recibe el aparato.
+
+## Qué no se cubre
+
+No se cubren los daños por golpes ni por humedad. Los de humedad sí se cubren si el aparato
+está certificado como resistente al agua.
+
+## Qué hacer si hay una avería
+
+Comunique la avería en los **15 días** siguientes a detectarla. El plazo estimado de
+reparación es de 10 días hábiles.
+```
+
+El plazo sigue siendo «estimado». Después del texto se avisa: «Falta en el original: cómo se comunica la avería y qué pasa si se comunica tarde».
 
 ## 9. Oraciones sueltas
 
@@ -269,6 +249,7 @@ El público principal es «el resto», porque es el más numeroso de los que tie
 | La solicitud será revisada por el equipo. | El equipo revisará la solicitud. | Se conoce el autor. |
 | No solo reduce el tiempo, sino que también evita errores. | Reduce el tiempo y evita errores. | Contraste vacío. |
 | El cliente —que ya había avisado— canceló el pedido. | El cliente ya había avisado y canceló el pedido. | Inciso con rayas. |
+| Parece que la versión 2 lo arreglará. | Parece que la versión 2 lo arreglará. | «Puede que» o «probablemente» cambiarían la certeza. |
 | Podría ser posible que quizá falle la red. | Puede que falle la red. | Una sola marca de duda. |
 | Reinicia el servicio si la memoria supera el 90 %. | Si la memoria supera el 90 %, reinicia el servicio. | La condición va antes. |
 | La fecha no es segura, depende de q el banco conteste. | La fecha no está confirmada: depende de que el banco conteste. | La duda sigue siendo sobre la fecha. |
@@ -276,5 +257,4 @@ El público principal es «el resto», porque es el más numeroso de los que tie
 | Borra la carpeta. Atención: se pierden los informes. | Al borrar la carpeta se pierden los informes. Borra la carpeta. | La advertencia va antes y no se añade ningún consejo. |
 | Entra en la web con el código que recibirás por SMS. | Recibirás un código por SMS. Con ese código, entra en la web. | Lo conocido va antes que lo nuevo. |
 | Usted no firmó el formulario. | Falta la firma en el formulario. | Se nombra el fallo, no a la persona. |
-| Hay obras. El acceso está cerrado. Entra por el garaje. | Hay obras y el acceso está cerrado, así que entra por el garaje. | Las oraciones dependían una de otra. |
 | Revisa el fichero. Después, guarda el documento. | Revisa el archivo. Después, guarda el archivo. | Un concepto, un nombre. |

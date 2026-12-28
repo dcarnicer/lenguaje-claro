@@ -1,5 +1,25 @@
 # Cambios
 
+## 1.4.0 (28 de diciembre de 2026)
+
+Esta versión parte de la 1.2.0. En la última prueba, la 1.3.0 no se entendía mejor, aunque era un 28 % más larga. De la 1.3.0 se conserva lo que evita errores.
+
+Novedades:
+
+- **Condiciones o normas:** una estructura para explicar un contrato, un reglamento o unas bases, con un título por tema.
+- **Casos poco frecuentes:** las decisiones técnicas, los documentos con apartados propios, los textos largos y las imágenes pasan a `casos.md`. El modelo lo lee solo si lo necesita.
+- **Cotejo:** avisa si no localiza en el texto nuevo una condición o una duda del original.
+- **Revisor:** avisa de un importe de cinco cifras sin espacio («10140 €») y ya no toma por inicial la letra de un sitio, como en «la escalera B.».
+
+Cambios que afectan a los textos:
+
+- **Reuniones:** las decisiones van por tema y en oraciones completas. Ya no empiezan por «Aprobado», «Descartado» o «Pendiente».
+- **Procedimientos:** cada paso empieza por la acción o por su condición. La advertencia va delante solo si la acción borra algo o no se puede deshacer.
+- **Informes que comparan opciones:** el resumen, la tabla y los siguientes pasos tienen una forma fija.
+- **Previsiones y motivos:** una previsión no se da por hecha y un motivo no se supone.
+- **Avisos, cartas y comunicación interna:** comparten una sola estructura.
+- **Varios públicos:** si son tres grupos o más, van en una lista.
+
 ## 1.3.0 (28 de diciembre de 2026)
 
 Novedades:

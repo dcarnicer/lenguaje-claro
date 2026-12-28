@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: correo-campamento
+expected_outcome: |
+  Un correo que dice a cada familia desde cuándo puede reservar, cuánto paga y qué pierde si no paga a tiempo.

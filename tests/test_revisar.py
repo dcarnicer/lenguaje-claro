@@ -63,10 +63,16 @@ class Revisor(unittest.TestCase):
 
     def test_letra_de_opcion_no_es_abreviatura(self):
         self.assertEqual(len(oraciones("Recomiendo la opción B. Es más barata.")), 2)
+        self.assertEqual(len(oraciones("Baja por la escalera B. Si vives en la A. No hagas nada.")), 3)
+        self.assertEqual(len(oraciones("Lo firma J. Pérez. Después, sigue.")), 2)
 
     def test_sinonimos_mezclados(self):
         self.assertIn("sinónimos", reglas("Comprueba la clave.\n\nVerifica el correo.", "aviso"))
         self.assertEqual(reglas("Comprueba la clave.\n\nComprueba el correo."), [])
+
+    def test_cinco_cifras_sin_espacio(self):
+        self.assertIn("millares", reglas("Cuesta 10140 € al año."))
+        self.assertNotIn("millares", reglas("Cuesta 10 140 € al año y 2340 € más por el 28001 de Madrid."))
 
     def test_distinto_de_no_es_exclamacion(self):
         self.assertEqual(reglas("Se borran los registros con Status != New."), [])

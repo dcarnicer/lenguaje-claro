@@ -50,6 +50,13 @@ MATICES = {
     "negación": r"no|nunca|ni|sin|ningun\w*|ningún|tampoco|jamás",
 }
 
+# Marcas que cambian a quién o cuándo afecta una oración. Se buscan oración por oración.
+CONDICION = re.compile(r"(?<!\w)(?:si(?! no\b[,.])|salvo|excepto|a menos que|siempre que|solo|sólo|solamente|únicamente|en caso de|como máximo"
+                       r"|como mínimo|al menos|hasta(?= \d| que| el| la| un| dos)|menos)(?!\w)", re.I)
+# Marcas de que algo no es un hecho. Se buscan igual.
+PREVISION = re.compile(r"(?<!\w)(?:estima\w*|previs\w+|prevé\w*|calcula\w*|en principio|en teoría|a falta de|puede que|quizás?|tal vez|probable\w*"
+                       r"|a lo mejor|parece\w*|cre(?:o|emos)|no (?:sé|sabemos|se sabe)|(?:sin|por|falta) confirmar|no est[áa]n? confirmad\w+|falta(?= saber))(?!\w)", re.I)
+
 
 def _numero(texto):
     """«14.500», «14 500» y «14500» son el mismo número; también «3,5» y «3.5»."""
@@ -112,6 +119,27 @@ def _oraciones(texto):
     return [" ".join(o.split()) for o in re.split(r"(?<=[.!?;])\s+|\n\s*\n|\n(?=\s*[-*\d])", texto) if o.strip()]
 
 
+def _raices(oracion):
+    """Principio de las palabras con contenido y cifras: «autorización» y «autoriza» cuentan como la misma."""
+    palabras = re.findall(r"[^\W\d_]{4,}|\d+", unicodedata.normalize("NFC", oracion).lower())
+    return {p if p.isdigit() else p[:5] for p in palabras if not CONDICION.fullmatch(p) and not PREVISION.fullmatch(p)}
+
+
+def marcas_perdidas(original, nuevo, marca, matices=()):
+    """Trozos del original con una marca que no tienen pareja en el texto nuevo."""
+    # Una pareja lleva también una marca, de este tipo o de los matices que se aceptan, y comparte palabras: ella o ella con la anterior.
+    acepta = [marca] + [re.compile(rf"(?<!\w)(?:{MATICES[m]})(?!\w)", re.I) for m in matices]
+    oraciones = _oraciones(nuevo)
+    marcadas = [(_raices(o), _raices(o) | _raices(previa)) for previa, o in zip([""] + oraciones, oraciones) if any(p.search(o) for p in acepta)]
+    perdidas = []
+    for oracion in _oraciones(original):
+        for m in marca.finditer(oracion):
+            cerca = _raices(oracion[max(0, m.start() - 60):m.end() + 60])
+            if len(cerca) >= 3 and not any(len(cerca & sola) >= max(2, len(cerca) * 0.3) or cerca & sola and len(cerca & junta) >= max(3, len(cerca) * 0.4) for sola, junta in marcadas):
+                perdidas.append(" ".join(oracion[max(0, m.start() - 40):m.end() + 60].split()))
+    return perdidas
+
+
 def comparar(original, nuevo):
     nuevo = _sin_avisos(nuevo)
     (a, _), (b, sueltos) = extraer(original), extraer(nuevo)
@@ -162,6 +190,10 @@ def comparar(original, nuevo):
             oracion = next(o for o in _oraciones(original) if marca.search(o))
             anotar("aviso", f"{matiz} perdida" if matiz != "límite" else "límite perdido",
                    oracion[:120] + ("…" if len(oracion) > 120 else ""), "comprueba que el texto nuevo dice lo mismo")
+    for trozo in marcas_perdidas(original, nuevo, CONDICION, ("excepción", "límite")):
+        anotar("aviso", "condición sin localizar", trozo, "busca en el texto nuevo a quién y cuándo afecta")
+    for trozo in marcas_perdidas(original, nuevo, PREVISION):
+        anotar("aviso", "duda sin localizar", trozo, "comprueba que el texto nuevo no lo da por hecho")
     return hallazgos
 
 

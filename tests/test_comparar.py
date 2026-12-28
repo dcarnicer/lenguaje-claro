@@ -74,6 +74,16 @@ class Matices(unittest.TestCase):
 
 
 class Programa(unittest.TestCase):
+    def test_condicion_sin_localizar(self):
+        original = "Puedes pedir la devolución solo si presentas el recibo. La tienda abre los sábados, salvo en agosto."
+        self.assertIn("condición sin localizar", halla(original, "Puedes pedir la devolución en la tienda. La tienda abre los sábados, salvo en agosto."))
+        self.assertNotIn("condición sin localizar", halla(original, "Si presentas el recibo, puedes pedir la devolución. La tienda abre los sábados, excepto en agosto."))
+
+    def test_duda_sin_localizar(self):
+        original = "El tiempo estimado de copia del archivo es de unas 3 horas. No se sabe si cabe en el disco."
+        self.assertIn("duda sin localizar", halla(original, "Copiar el archivo lleva unas 3 horas. No sabemos si cabe en el disco."))
+        self.assertNotIn("duda sin localizar", halla(original, "Se estima que copiar el archivo lleva unas 3 horas de tiempo. No sabemos si cabe en el disco."))
+
     def test_codigos_de_salida(self):
         with tempfile.TemporaryDirectory() as carpeta:
             a, b, c = (Path(carpeta) / n for n in ("a.md", "b.md", "c.md"))

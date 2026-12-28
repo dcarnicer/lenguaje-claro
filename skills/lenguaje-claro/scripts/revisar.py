@@ -30,7 +30,9 @@ VOCABULARIO = Path(__file__).resolve().parent.parent / "references" / "vocabular
 PALABRA = re.compile(r"[^\W_]+(?:[-'’./][^\W_]+)*")
 ABREVIATURAS = re.compile(
     r"\b(?:[Pp]\. ?ej|[Ss]r|[Ss]ra|[Ss]res|[Dd]r|[Dd]ra|[Aa]rts?|[Nn]úm|[Pp]ágs?|[Aa]prox|[Rr]ef|[Vv]ol|[Cc]ap|[UuVv]ds?|[Dd]ña|EE|UU"
-    r"|(?<!opción )(?<!plan )(?<!grupo )(?<!tipo )(?<!fase )(?<!anexo )[A-ZÑ]|[np](?=\.\s*\d))\."
+    # Una letra suelta es la inicial de un nombre, salvo que sea la de un sitio o una opción: «la escalera B.»
+    r"|" + "".join(f"(?<!{p} )" for p in "opción plan grupo tipo fase anexo escalera portal bloque puerta planta sala zona letra clase categoría vitamina la el".split())
+    + r"[A-ZÑ]|[np](?=\.\s*\d))\."
 )
 FIN_ORACION = re.compile(r"(?<=[.!?…])[»)\]]*\s+(?=[«¿¡(\[]*[A-ZÁÉÍÓÚÜÑ0-9])")
 EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2B55]")
@@ -215,6 +217,8 @@ def revisar(texto, reglas=None):
                 anotar("error", "signos de apertura", base, bloque, bloque.find(cierre), bloque, f"falta {apertura}")
         for m in re.finditer(r"\b\d{1,3}(?:\.\d{3})+\b(?!\.\d)", sin_citas):
             anotar("aviso", "millares", base, bloque, m.start(), m.group(0), "separa los millares con espacio: 12 500")
+        for m in re.finditer(r"(?<![\d.,])[1-9]\d{4,}(?=\s?(?:€|euros?\b))", sin_citas):
+            anotar("aviso", "millares", base, bloque, m.start(), m.group(0), "separa los millares con espacio: 12 500")
         for m in re.finditer(r"(?<!\d)(?<!\d\s)[1-9]\s\d{3}(?!\d|[\s.]\d)", sin_citas):
             anotar("aviso", "millares", base, bloque, m.start(), m.group(0), "con cuatro cifras no hay espacio: 4500")
 
@@ -277,7 +281,6 @@ def revisar(texto, reglas=None):
         if sigla not in conocidas and not explicada and not re.fullmatch("[IVXLC]+", sigla):
             b, t = next((b, t) for b, t in prosa if re.search(rf"(?<!\w){sigla}(?!\w)", t))
             anotar("aviso", "siglas", b, t, t.find(sigla), sigla, "desarróllala la primera vez, si el lector no la conoce")
-
     media = sum(largos) / len(largos) if largos else 0
     if len(largos) >= 5 and media > MEDIA_PALABRAS_ORACION:
         hallazgos.append({"nivel": "aviso", "regla": "media de palabras", "linea": 1, "extracto": f"{media:.1f}".replace(".", ","),

@@ -83,13 +83,13 @@ Los números son los apartados del índice de la ISO 24495-1:2023. La segunda co
 | 5.1.5 | Tipo de documento | «Estructuras» |
 | 5.1.6 | Contenido necesario | Paso 1, regla `[falta: el dato]` y «Datos secundarios» |
 | 5.2.2 | Estructura para el lector | «Estructuras» |
-| 5.2.3 | Diseño de la información | «Tipografía y formato», con el índice |
+| 5.2.3 | Diseño de la información | «Tipografía y formato», y «Textos largos» en `casos.md` |
 | 5.2.4 | Títulos que anticipan | Títulos con contenido |
 | 5.2.5 | Información complementaria aparte | «Datos secundarios» e incisos |
 | 5.3.2 | Palabras conocidas | «Palabras» y `vocabulario.md` |
 | 5.3.3 y 5.3.4 | Oraciones claras y concisas | «Oraciones y párrafos» y revisor |
 | 5.3.5 | Párrafos claros y concisos | «Oraciones y párrafos» y revisor |
-| 5.3.6 | Imágenes y multimedia | «Imágenes». El vídeo y el audio están sin cubrir |
+| 5.3.6 | Imágenes y multimedia | «Imágenes», en `casos.md`. El vídeo y el audio están sin cubrir |
 | 5.3.7 | Tono respetuoso | «Voz y tratamiento» y «Malas noticias» |
 | 5.3.8 | Cohesión | Un concepto, un nombre; relación entre ideas; enlace entre oraciones |
 | 5.4.2 | Evaluación durante la redacción | Revisor, cotejo con el original y lista de comprobación |

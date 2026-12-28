@@ -1,6 +1,6 @@
 # Resultados
 
-Hay cuatro pruebas de escritura. La primera compara los textos con la skill y sin ella. Las otras tres comparan versiones de la skill. Al final hay otra prueba, la del cotejo.
+Hay cinco pruebas de escritura. La primera compara los textos con la skill y sin ella. Las otras cuatro comparan versiones de la skill. Al final hay otra prueba, la del cotejo.
 
 ## Con la skill y sin ella
 
@@ -85,7 +85,7 @@ Los mismos tres modelos escribieron once encargos con la 1.1.0, tal como se publ
 - **Malas noticias:** con la 1.1.0, los tres modelos escriben «no aportó en plazo el certificado». Con la 1.2.0, ninguno culpa al lector.
 - **Datos secundarios:** con la 1.1.0, Haiku y Sonnet ponen los antecedentes de la convocatoria antes que las opciones del lector. Con la 1.2.0, los tres modelos los dejan para el final.
 - **Lo que empeora:** `obras-oficina`. Cada modelo reparte de una forma los datos que valen para todos.
-- **Errores y datos:** ningún texto tiene errores del revisor ni datos perdidos según el cotejo.
+- **Errores y datos:** ningún texto tenía errores del revisor ni datos perdidos según el cotejo. Desde la 1.3.0, el vocabulario incluye «parking» y «welcome pack», y el revisor marca esas palabras en `obras-oficina`.
 
 Una versión intermedia perdió una fecha: Haiku calculó el plazo y borró el día del que salía. Por eso se añadió la regla de conservar los datos de partida. Después de medir se añadieron otras dos: los datos que solo sirven a un grupo van en su párrafo, y las ambigüedades se señalan al final. El efecto de estas dos no se ha medido.
 
@@ -138,6 +138,66 @@ La similitud no dice si un texto se entiende mejor. Por eso, un agente comparó 
 - **Límites:** el agente no es un lector real. Después de esta comparación se hicieron tres retoques en las reglas de los informes, que solo se han medido en la tabla de similitud.
 
 Para repetir el cálculo de la similitud, ejecuta `python resultados/similitud.py claude-1.2.0 claude-1.3.0`.
+
+## La versión 1.4.0 frente a la 1.2.0 y la 1.3.0
+
+La 1.4.0 parte de la 1.2.0. Los mismos tres modelos escribieron ocho encargos nuevos con cada versión: 72 textos. Ninguno de esos encargos se usó para ajustar la skill.
+
+### Qué textos son mejores
+
+Tres jueces ordenaron los tres textos de cada modelo y encargo, sin saber de qué versión era cada uno. Hay 24 grupos. La tabla da el puesto medio: 1 es el mejor y 3, el peor.
+
+| Pregunta | 1.2.0 | 1.3.0 | 1.4.0 |
+| --- | --- | --- | --- |
+| Qué texto se entiende mejor | 2,25 | 2,26 | 1,49 |
+| Cuál tiene mejor prosa | 2,06 | 2,25 | 1,69 |
+| Cuál es más fiel a las notas | 2,06 | 2,21 | 1,74 |
+
+- **Se entiende mejor que las otras dos.** Una diferencia así saldría por azar en menos de 1 de cada 100 pruebas (p = 0,006 y p = 0,001).
+- **En prosa y fidelidad, es probable que supere a la 1.3.0** (p = 0,03 y p = 0,05). Frente a la 1.2.0, la ventaja puede ser casualidad (p = 0,12 y p = 0,18).
+- **Entre la 1.2.0 y la 1.3.0** no hay diferencias claras en ninguna de las tres preguntas.
+
+### Qué datos se conservan
+
+Otros agentes comprobaron, también a ciegas, diez datos en cada texto. La lista de datos se fijó antes de escribir los textos.
+
+| Datos | 1.2.0 | 1.3.0 | 1.4.0 |
+| --- | --- | --- | --- |
+| Correctos, de 240 | 234 | 230 | 238 |
+| Cambiados | 4 | 5 | 2 |
+| Perdidos | 2 | 5 | 0 |
+| Añadidos que no están en las notas | 10 | 20 | 11 |
+
+### Cuánto se parecen los modelos
+
+| Encargo | Similitud con la 1.2.0 | Similitud con la 1.3.0 | Similitud con la 1.4.0 |
+| --- | --- | --- | --- |
+| acta-coro | 0,40 | 0,52 | 0,60 |
+| aviso-agua | 0,52 | 0,59 | 0,53 |
+| correo-campamento | 0,51 | 0,61 | 0,57 |
+| decision-sesiones | 0,55 | 0,63 | 0,66 |
+| informe-furgoneta | 0,57 | 0,60 | 0,63 |
+| procedimiento-proyector | 0,67 | 0,63 | 0,66 |
+| reescritura-aparcamiento | 0,58 | 0,51 | 0,53 |
+| reescritura-sala | 0,54 | 0,48 | 0,55 |
+| **Media** | 0,54 | 0,57 | 0,59 |
+
+Las medias son más bajas que en la prueba anterior porque los encargos son otros. La diferencia entre la 1.3.0 y la 1.4.0 es pequeña y puede cambiar de una ejecución a otra.
+
+### Dónde mejora y dónde no
+
+- **Lo que mejora:** el acta, el informe que compara opciones y las instrucciones del proyector.
+- **Lo que empeora:** `reescritura-aparcamiento`. Los jueces ponen a la 1.4.0 en último lugar en las tres preguntas. Dos de sus tres textos explican peor la base legal.
+- **Lo que sigue flojo:** `decision-sesiones`. Dos modelos presentan las tareas pendientes como si fueran requisitos para aplicar el cambio. Ya pasaba con la 1.3.0.
+- **Errores:** ningún texto tiene errores del revisor ni datos perdidos según el cotejo automático.
+
+### Cómo se ha hecho esta prueba
+
+- **Jueces:** dos con Opus y uno con Sonnet. Cada juez son dos agentes, y cada agente leyó 12 grupos. Dos jueces ponen en el mismo orden entre el 71 % y el 92 % de las parejas de textos.
+- **Límites:** los jueces no son lectores reales y son modelos de la misma familia que los que escriben. Los encargos los preparó quien ajustó la skill. Se hicieron nueve comparaciones sin corregir los valores de p, así que los que están cerca de 0,05 son dudosos.
+- **Una prueba anterior:** comparó todas las versiones con un borrador distinto, que no se llegó a publicar. De ella salió la decisión de partir de la 1.2.0.
+
+Para repetir el cálculo de la similitud, ejecuta `python resultados/similitud.py claude-1.2.0-prueba-5 claude-1.4.0` y `python resultados/similitud.py claude-1.3.0-prueba-5 claude-1.4.0`.
 
 ## La prueba del cotejo
 

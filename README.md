@@ -86,15 +86,15 @@ Un agente carga la skill solo cuando cree que hace falta. Si quieres el mismo es
 - **En Claude Code:** instala el plugin y añade `"outputStyle": "lenguaje-claro:Lenguaje claro"` a `~/.claude/settings.json`. También puedes elegirlo en `/config`, en el apartado `Output style`.
 - **En opencode y otros agentes:** copia el texto de [`output-styles/lenguaje-claro.md`](output-styles/lenguaje-claro.md), sin la cabecera, en `AGENTS.md` o en el archivo de instrucciones de tu agente.
 
-La versión corta ocupa menos de 400 palabras. Para documentos, correos y avisos, remite a la skill completa.
+La versión corta ocupa unas 400 palabras. Para documentos, correos y avisos, remite a la skill completa.
 
 ## Cómo consigue un estilo estable
 
 - **Decisiones cerradas:** donde el español admite varias opciones, [SKILL.md](skills/lenguaje-claro/SKILL.md) elige una. Por ejemplo, «30 segundos» y nunca «30 s».
-- **Estructuras fijas:** cada tipo de texto tiene sus apartados y su orden. Hay nueve: informe de trabajo, procedimiento, informe, informe que compara opciones, decisión técnica, resumen de reunión, correo, aviso y comunicación interna.
+- **Estructuras fijas:** cada tipo de texto tiene sus apartados y su orden. Hay ocho: informe de trabajo, procedimiento, informe, resumen de reunión, correo, aviso, condiciones y decisión técnica.
 - **Casos especiales:** reglas propias para las malas noticias, los textos con varios públicos, los datos secundarios y los documentos que ya tienen apartados.
 - **Un revisor automático:** [revisar.py](skills/lenguaje-claro/scripts/revisar.py) aplica las mismas reglas a todos los textos, los escriba quien los escriba.
-- **Un cotejo con el original:** [comparar.py](skills/lenguaje-claro/scripts/comparar.py) busca los datos que se han perdido al reescribir.
+- **Un cotejo con el original:** [comparar.py](skills/lenguaje-claro/scripts/comparar.py) busca los datos que se han perdido al reescribir y avisa de las condiciones y las dudas que no encuentra.
 
 Los dos programas necesitan Python 3.10 o posterior y ninguna biblioteca más.
 
@@ -142,6 +142,10 @@ La mejora es desigual: casi no se nota en el resumen de reunión y es grande en 
 La tabla corresponde a la versión 1.0.0. La 1.1.0 se ha comparado con ella en nueve encargos y con tres modelos de Claude: la similitud media sube de 0,67 a 0,72. Mejora en ocho encargos y empeora en uno, el aviso administrativo. La 1.2.0 no cambia esa media: mejora cómo se dan las malas noticias y dónde van los datos secundarios.
 
 La 1.3.0 sube la media de 0,63 a 0,72 en 17 encargos. Mejora sobre todo en los informes que comparan opciones y en los avisos con varios públicos; en los demás textos que ya se probaban, apenas cambia. En una comparación a ciegas con dos borradores de la 1.3.0, un agente entendió mejor los textos nuevos en 18 de 24 parejas. En los informes, la prosa empata con la de la 1.2.0.
+
+La 1.4.0 se ha comparado con la 1.2.0 y la 1.3.0 en ocho encargos nuevos. Tres jueces, que también son modelos, ordenaron los textos sin saber de qué versión eran. La 1.4.0 quedó primera en 14 de los 24 grupos; la 1.2.0, en 7, y la 1.3.0, en 3.
+
+La 1.4.0 se entiende mejor que las otras dos. En prosa y en fidelidad, la ventaja sobre la 1.2.0 puede ser casualidad. La similitud media es de 0,59, frente a 0,54 con la 1.2.0 y 0,57 con la 1.3.0.
 
 En [resultados](resultados/README.md) están el método, los límites y todos los textos.
 
