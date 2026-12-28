@@ -7,18 +7,24 @@
 - **Equivalencia:** idéntica a la ISO 24495-1:2023.
 - **Compra:** [ficha de la norma en la tienda de AENOR](https://tienda.aenor.com/p/norma-une-iso-24495-1-2024-n0072523).
 
+La serie tiene más partes. Esta skill solo sigue la primera:
+
+- **Parte 2, comunicación jurídica:** UNE-ISO 24495-2, de abril de 2026. Aplica los principios a contratos, resoluciones, formularios y otros textos que fijan derechos y obligaciones. Tenla en cuenta si escribes avisos o notificaciones con efectos jurídicos.
+- **Parte 3, textos científicos:** ISO 24495-3, de 2026.
+- **Parte 4, cómo implantar los principios:** en preparación.
+
 La norma recomienda, no obliga. Vale para casi cualquier idioma escrito, pero sus ejemplos están solo en inglés. Por eso no dice cómo escribir claro en español: esa parte la aporta esta skill.
 
 ## Derechos y textos consultados
 
-Esta skill **no se ha hecho con el texto completo de la norma**. AENOR lo vende con derechos reservados y su tienda prohíbe usar las normas en sistemas de inteligencia artificial. Se han usado el índice y el alcance de la vista previa pública de la ISO, y artículos que resumen el contenido.
+Esta skill **no se ha hecho con el texto completo de la norma**. AENOR lo vende con derechos reservados y su tienda prohíbe usar las normas en sistemas de inteligencia artificial. La ISO original también se vende, y las condiciones de su plataforma de consulta excluyen el uso con IA. Se han usado el índice y el alcance de una vista previa de la ISO, y materiales públicos que resumen el contenido.
 
 La *Guía panhispánica* se puede leer gratis, pero también tiene los derechos reservados. Prohíbe reproducirla e incorporarla a un sistema informático sin permiso escrito. Por eso aquí se citan sus páginas y no se copian sus textos ni sus ejemplos.
 
 Las reglas, los ejemplos y las tablas de esta skill están escritos con palabras propias. Si amplías la skill, haz lo mismo:
 
 - No pegues el texto de la norma ni el de la guía en esta carpeta.
-- No pegues el texto de la norma en una conversación con un modelo sin permiso de AENOR o de UNE.
+- No pegues el texto de la norma en una conversación con un modelo sin permiso de ISO o de UNE.
 
 ## Correspondencia
 
@@ -71,7 +77,9 @@ Ni la norma ni la guía fijan estos valores. Se han elegido para que el resultad
 
 ## Fuentes
 
-- [Vista previa de la ISO 24495-1:2023 en iTeh](https://cdn.standards.iteh.ai/samples/78907/d194fac21d6a45f38bfcfec9657f7498/ISO-24495-1-2023.pdf)
+- [Ficha oficial de la ISO 24495-1:2023](https://www.iso.org/standard/78907.html)
+- [Los cuatro principios y las partes de la norma, International Plain Language Federation](https://www.iplfederation.org/advancing-standards)
+- [«Escribir claro en la Administración», taller de Miguel Ángel Candel-Mora, Universitat Politècnica de València](https://portal.edu.gva.es/llenguatgeclar/wp-content/uploads/sites/2012/2026/08/Normas-UNE-lenguaje-claro.pdf)
 - [Guía panhispánica de lenguaje claro y accesible, RAE y ASALE](https://www.rae.es/sites/default/files/2025-10/Gu%C3%ADa%20panhisp%C3%A1nica%20de%20lenguaje%20claro%20y%20accesible.pdf)
 - [«La claridad como derecho», de Franganillo y García-Asensio](https://franganillo.es/iso-24495-1.pdf)
 - [«La normalización del lenguaje claro», revista UNE](https://revista.une.org/76/la-normalizacion-del-lenguaje-claro.html)
