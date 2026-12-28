@@ -92,6 +92,7 @@ La versión corta ocupa menos de 400 palabras. Para documentos, correos y avisos
 
 - **Decisiones cerradas:** donde el español admite varias opciones, [SKILL.md](skills/lenguaje-claro/SKILL.md) elige una. Por ejemplo, «30 segundos» y nunca «30 s».
 - **Estructuras fijas:** cada tipo de texto tiene sus apartados y su orden. Hay siete: informe de trabajo, procedimiento, informe, resumen de reunión, correo, aviso y comunicación interna.
+- **Casos especiales:** reglas propias para las malas noticias, los textos con varios públicos y los datos secundarios.
 - **Un revisor automático:** [revisar.py](skills/lenguaje-claro/scripts/revisar.py) aplica las mismas reglas a todos los textos, los escriba quien los escriba.
 - **Un cotejo con el original:** [comparar.py](skills/lenguaje-claro/scripts/comparar.py) busca los datos que se han perdido al reescribir.
 
@@ -136,7 +137,9 @@ Con la skill, los textos de DeepSeek, Kimi y Gemini se parecen más entre sí en
 | Procedimiento técnico | 0,54 | 0,85 |
 | **Media** | 0,51 | 0,68 |
 
-La mejora es desigual: casi no se nota en el resumen de reunión y es grande en el procedimiento técnico. Hay una sola ejecución por modelo, y parte de las reglas se ajustó con estos mismos encargos. La tabla corresponde a la versión 1.0.0. La 1.1.0 se ha comparado con ella en nueve encargos y con tres modelos de Claude: la similitud media sube de 0,67 a 0,72. Mejora en ocho encargos y empeora en uno, el aviso administrativo.
+La mejora es desigual: casi no se nota en el resumen de reunión y es grande en el procedimiento técnico. Hay una sola ejecución por modelo, y parte de las reglas se ajustó con estos mismos encargos.
+
+La tabla corresponde a la versión 1.0.0. La 1.1.0 se ha comparado con ella en nueve encargos y con tres modelos de Claude: la similitud media sube de 0,67 a 0,72. Mejora en ocho encargos y empeora en uno, el aviso administrativo. La 1.2.0 no cambia esa media: mejora cómo se dan las malas noticias y dónde van los datos secundarios.
 
 En [resultados](resultados/README.md) están el método, los límites y todos los textos.
 
@@ -151,13 +154,13 @@ Edita [vocabulario.md](skills/lenguaje-claro/references/vocabulario.md). El mode
 ## Derechos y límites
 
 - **Proyecto independiente:** no tiene relación con ISO, UNE, AENOR, la RAE ni la ASALE.
-- **Sin texto de la norma:** la norma tiene derechos de autor y se vende en [AENOR](https://tienda.aenor.com/p/norma-une-iso-24495-1-2024-n0072523), que prohíbe usarla en sistemas de IA. La skill se apoya en los principios públicos y los explica con palabras propias.
+- **Sin texto de la norma:** la norma tiene derechos de autor y se vende en [AENOR](https://tienda.aenor.com/p/norma-une-iso-24495-1-2024-n0072523), que prohíbe usarla en sistemas de IA. La skill explica los principios con palabras propias. La versión 1.2.0 se ha contrastado con un resumen privado de la norma, que no se publica.
 - **Sin texto de la guía de la RAE:** la *Guía panhispánica de lenguaje claro y accesible* también tiene los derechos reservados. Aquí solo se citan sus páginas.
 - **No garantiza que el contenido sea correcto:** el cotejo encuentra datos perdidos, pero no un cambio de sentido. Compara siempre el texto con el original.
-- **No certifica nada:** no digas que un texto «cumple la norma» por haber usado esta skill. La norma pide evaluar los documentos con lectores reales.
+- **No certifica nada:** no digas que un texto «cumple la norma» por haber usado esta skill. La norma pide evaluar los documentos con lectores reales. La guía [prueba.md](skills/lenguaje-claro/references/prueba.md) explica cómo hacerlo.
 - **No sirve para todo:** no cubre textos literarios, lectura fácil ni otras variantes del español.
 
-En [norma.md](skills/lenguaje-claro/references/norma.md) puedes ver qué parte de la norma cubre cada regla qué fuentes se han consultado y cómo trabajan otros proyectos. También indica qué reglas se apoyan en el Real Decreto 707/2026 y qué documentos exigen lectura fácil.
+En [norma.md](skills/lenguaje-claro/references/norma.md) puedes ver qué parte de la norma cubre cada regla, qué fuentes se han consultado y cómo trabajan otros proyectos. También indica qué reglas se apoyan en el Real Decreto 707/2026 y qué documentos exigen lectura fácil.
 
 ## Colaborar
 

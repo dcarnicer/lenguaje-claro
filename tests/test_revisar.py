@@ -81,6 +81,21 @@ class Revisor(unittest.TestCase):
         self.assertEqual(reglas("![Pruebas](https://ejemplo.es/a.svg) [![Licencia](b.svg)](LICENSE)"), [])
         self.assertIn("signos de apertura", reglas("Ya funciona!"))
 
+    def test_imagen_sin_texto_alternativo(self):
+        self.assertEqual(reglas("Mira la pantalla:\n\n![](captura.png)", "error"), ["imágenes"])
+        self.assertEqual(reglas("Mira la pantalla:\n\n![Botón Exportar, arriba a la derecha](captura.png)"), [])
+        self.assertEqual(reglas("Escribe `![](captura.png)` en el archivo."), [])
+
+    def test_indice_en_textos_largos(self):
+        largo = "Esto es una oración breve de prueba.\n\n" * 300
+        self.assertIn("índice", reglas(largo, "aviso"))
+        self.assertNotIn("índice", reglas("## Contenido\n\n" + largo, "aviso"))
+        self.assertNotIn("índice", reglas("Esto es una oración breve de prueba.", "aviso"))
+
+    def test_formulas_de_malas_noticias(self):
+        self.assertEqual(reglas("Lamentamos comunicarle que no hay plazas.", "error"), ["burocratismos"])
+        self.assertEqual(reglas("Lamentamos el retraso.", "error"), [])
+
     def test_longitudes(self):
         self.assertIn("oración larga", reglas("palabra " * 31 + "."))
         self.assertNotIn("oración larga", reglas("palabra " * 30 + "."))

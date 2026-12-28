@@ -21,6 +21,9 @@ MAX_PALABRAS_ORACION = 30
 MEDIA_PALABRAS_ORACION = 20
 MAX_ORACIONES_PARRAFO = 5
 MAX_PALABRAS_PARRAFO = 100
+PALABRAS_CON_INDICE = 2000
+
+SIN_ALTERNATIVA = "\uFFFC"  # marca una imagen sin texto alternativo
 
 VOCABULARIO = Path(__file__).resolve().parent.parent / "references" / "vocabulario.md"
 
@@ -88,7 +91,7 @@ def _limpiar(texto):
     saltos = lambda m: "Código" + "\n" * m.group(0).count("\n")
     texto = re.sub(r"(`+)(?!`).+?(?<!`)\1(?!`)", saltos, texto, flags=re.S)
     texto = re.sub(r"<!--.*?-->", lambda m: "\n" * m.group(0).count("\n"), texto, flags=re.S)
-    texto = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", texto)  # antes que los enlaces, que pueden contener imágenes
+    texto = re.sub(r"!\[([^\]]*)\]\([^)]*\)", lambda m: m.group(1).strip() or SIN_ALTERNATIVA, texto)  # antes que los enlaces, que pueden contener imágenes
     texto = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", texto)
     texto = re.sub(r"<?https?://[^\s>)]+>?", "URL", texto)
     texto = re.sub(r"</?[a-zA-Z][^>]*>", "", texto)
@@ -203,6 +206,8 @@ def revisar(texto, reglas=None):
         ):
             for m in re.finditer(patron, sin_citas):
                 anotar("error", regla, base, bloque, m.start(), m.group(0), consejo)
+        for m in re.finditer(SIN_ALTERNATIVA, bloque):
+            anotar("error", "imágenes", base, bloque, m.start(), "imagen sin texto alternativo", "escribe entre los corchetes lo que muestra la imagen")
         for m in EMOJI.finditer(bloque):
             anotar("error", "emojis", base, bloque, m.start(), m.group(0), "elimínalo")
         for cierre, apertura in (("?", "¿"), ("!", "¡")):
@@ -275,6 +280,9 @@ def revisar(texto, reglas=None):
     if len(largos) >= 5 and media > MEDIA_PALABRAS_ORACION:
         hallazgos.append({"nivel": "aviso", "regla": "media de palabras", "linea": 1, "extracto": f"{media:.1f}".replace(".", ","),
                           "consejo": f"baja la media a {MEDIA_PALABRAS_ORACION} palabras por oración"})
+    if len(palabras_prosa) > PALABRAS_CON_INDICE and not any(t == "título" and b.strip().lower() in ("contenido", "índice") for t, _, b in lista):
+        hallazgos.append({"nivel": "aviso", "regla": "índice", "linea": 1, "extracto": f"{len(palabras_prosa)} palabras",
+                          "consejo": f"a partir de {PALABRAS_CON_INDICE} palabras, añade «## Contenido» con enlaces a los apartados"})
     inflesz = None
     if palabras_prosa and largos:
         inflesz = round(206.835 - 62.3 * sum(map(silabas, palabras_prosa)) / len(palabras_prosa) - media, 1)

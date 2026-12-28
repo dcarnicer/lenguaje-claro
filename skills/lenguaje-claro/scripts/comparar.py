@@ -103,11 +103,17 @@ def extraer(texto):
     return datos, palabras
 
 
+def _sin_avisos(texto):
+    """Quita los avisos para quien encarga el texto: un dato que solo está ahí se ha perdido para el lector."""
+    return re.split(r"\n-{3,}[ \t]*\n\s*(?=(?:[-*] )?[«*]*(?:Falta en el original|No está claro|Puede sobrar|Ayudaría una imagen|Falta la lectura fácil))", texto)[0]
+
+
 def _oraciones(texto):
     return [" ".join(o.split()) for o in re.split(r"(?<=[.!?;])\s+|\n\s*\n|\n(?=\s*[-*\d])", texto) if o.strip()]
 
 
 def comparar(original, nuevo):
+    nuevo = _sin_avisos(nuevo)
     (a, _), (b, sueltos) = extraer(original), extraer(nuevo)
     plano = " ".join(unicodedata.normalize("NFC", nuevo).lower().split())
     hallazgos = []

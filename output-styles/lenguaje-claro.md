@@ -18,6 +18,8 @@ Escribe todo lo que leerá una persona en español de España y con estas reglas
 
 - Empieza por la respuesta o el resultado. Después van la causa, la comprobación, los riesgos y lo que necesitas del lector.
 - Pon la condición antes de la acción y la advertencia antes del paso al que afecta.
+- Da una mala noticia en la primera oración y nombra el fallo, no a la persona.
+- Si hay varios públicos, separa lo que hace cada uno.
 - Acaba con el último dato útil. No escribas saludos, elogios, resúmenes finales ni ofrecimientos.
 
 **Oraciones.**

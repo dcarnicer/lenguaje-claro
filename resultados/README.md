@@ -1,6 +1,6 @@
 # Resultados
 
-Hay dos pruebas. La primera compara los textos con la skill y sin ella. La segunda compara dos versiones de la skill.
+Hay tres pruebas. La primera compara los textos con la skill y sin ella. Las otras dos comparan versiones de la skill.
 
 ## Con la skill y sin ella
 
@@ -57,9 +57,39 @@ Tres modelos de Claude (Haiku, Sonnet y Opus) han escrito los mismos encargos co
 
 Los encargos `acta-vecinos` e `informe-vehiculos` son nuevos. Se escribieron después de los primeros cambios, para probar la skill con textos que no la habían inspirado. Mejoran menos que los demás: 0,04 y 0,03.
 
-Entre las dos versiones hubo una intermedia, con una media de 0,73. La diferencia con la final está dentro de lo que cambia de una ejecución a otra. Después de medir se aclararon cuatro detalles: las listas cortas, la negrita, la situación actual en las tablas y qué es una decisión pendiente. También se añadió la definición legal de lenguaje claro. El efecto de estos cambios no se ha medido.
+Entre las dos versiones hubo una intermedia, con una media de 0,73. La diferencia con la final está dentro de lo que cambia de una ejecución a otra. Después de medir se aclararon cuatro detalles: las listas cortas, la negrita, la situación actual en las tablas y qué es una decisión pendiente. También se añadió la definición legal de lenguaje claro. Esos cambios se midieron después, en la prueba siguiente.
 
 Para repetir el cálculo, ejecuta `python resultados/similitud.py claude-1.0.0 claude-1.1.0`.
+
+## La versión 1.2.0 frente a la 1.1.0
+
+Los mismos tres modelos escribieron once encargos con la 1.1.0, tal como se publicó, y con la 1.2.0. Los encargos `denegacion-ayuda` y `obras-oficina` son nuevos y prueban las reglas nuevas.
+
+| Encargo | Similitud con la 1.1.0 | Similitud con la 1.2.0 |
+| --- | --- | --- |
+| acta-reunion | 0,88 | 0,87 |
+| acta-vecinos | 0,78 | 0,83 |
+| aviso-administrativo | 0,68 | 0,76 |
+| correo-corte | 0,75 | 0,74 |
+| denegacion-ayuda | 0,53 | 0,69 |
+| informe-incidencia | 0,83 | 0,81 |
+| informe-proveedores | 0,60 | 0,58 |
+| informe-vehiculos | 0,43 | 0,42 |
+| obras-oficina | 0,68 | 0,55 |
+| politica-teletrabajo | 0,66 | 0,65 |
+| procedimiento-tecnico | 0,81 | 0,80 |
+| **Media** | 0,69 | 0,70 |
+
+**La similitud no ha mejorado.** Una diferencia de 0,01 está dentro de lo que cambia de una ejecución a otra. La versión nueva cambia el contenido de los textos, no lo que se parecen:
+
+- **Malas noticias:** con la 1.1.0, los tres modelos escriben «no aportó en plazo el certificado». Con la 1.2.0, ninguno culpa al lector.
+- **Datos secundarios:** con la 1.1.0, Haiku y Sonnet ponen los antecedentes de la convocatoria antes que las opciones del lector. Con la 1.2.0, los tres modelos los dejan para el final.
+- **Lo que empeora:** `obras-oficina`. Cada modelo reparte de una forma los datos que valen para todos.
+- **Errores y datos:** ningún texto tiene errores del revisor ni datos perdidos según el cotejo.
+
+Una versión intermedia perdió una fecha: Haiku calculó el plazo y borró el día del que salía. Por eso se añadió la regla de conservar los datos de partida. Después de medir se añadieron otras dos: los datos que solo sirven a un grupo van en su párrafo, y las ambigüedades se señalan al final. El efecto de estas dos no se ha medido.
+
+Para repetir el cálculo, ejecuta `python resultados/similitud.py claude-1.1.0-publicada claude-1.2.0`.
 
 ## La prueba del cotejo
 
@@ -71,7 +101,7 @@ El programa se ajustó con estos mismos textos. En las 14 adaptaciones de LengCl
 
 - El revisor no detecta errores de contenido. En el resumen de reunión, DeepSeek dice que «el retraso no es seguro», cuando lo que no es seguro es la nueva fecha. En la política de teletrabajo, expresa de forma confusa el límite del 50 %.
 - También se probó GLM 5.4, pero el límite de uso de la cuenta se agotó antes de que terminara y sus textos no se incluyen. Ese corte afectó además a dos sesiones de Kimi y Gemini cuando ya habían guardado sus textos.
-- En la segunda prueba, cada agente escribió los nueve encargos en una misma sesión, así que un texto pudo influir en el siguiente.
+- En las dos pruebas entre versiones, cada agente escribió todos los encargos en una misma sesión, así que un texto pudo influir en el siguiente.
 - Hay una sola ejecución por modelo y condición. Otra ejecución daría cifras algo distintas.
 - Parte de las reglas y del vocabulario se ajustó con estos mismos encargos, así que con otros textos el efecto puede ser menor.
 - La similitud no mide la calidad: dos textos iguales pueden ser igual de malos. Los criterios de contenido están en `evals`.

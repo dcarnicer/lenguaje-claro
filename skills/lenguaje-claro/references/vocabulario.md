@@ -12,6 +12,9 @@ Esta tabla es la única fuente del vocabulario: la lees tú y la aplica `scripts
 | Evita | Usa | Nivel |
 | --- | --- | --- |
 | a fin de; con el fin de; con objeto de; con el objeto de; al objeto de; con el objetivo de; en aras de; a efectos de | para | error |
+| lamentamos comunic*; lamentamos inform*; lamentamos notific*; sentimos comunic*; sentimos inform* | la noticia, sin anunciarla | error |
+| nos vemos obligados a; nos vemos en la obligación de; nos vemos en la necesidad de | el verbo de la acción | error |
+| lamentablemente; desgraciadamente; desafortunadamente | nada: elimínalo | aviso |
 | a la mayor brevedad; a la mayor brevedad posible; lo antes posible | la fecha o el plazo concretos | error |
 | a los efectos oportunos; para su conocimiento y efectos | nada: elimínalo | error |
 | llev* a cabo | el verbo de la acción, o «hacer» | error |
@@ -183,7 +186,7 @@ El revisor avisa si un texto usa dos palabras del mismo grupo, porque el lector 
 
 Estas siglas no se desarrollan. Añade las que tus lectores ya conocen.
 
-- API; CSV; DNI; HTML; HTTP; IA; IVA; JSON; NIF; PDF; PIN; SMS; SQL; URL; VPN
+- API; CSV; DNI; HTML; HTTP; IA; ITV; IVA; JSON; NIF; PDF; PIN; SMS; SQL; URL; VPN
 
 ## Nombres protegidos
 
@@ -200,6 +203,7 @@ Usa siempre estas palabras, porque una explicación aproximada puede cambiar un 
 | --- | --- | --- |
 | días hábiles | explicar | no cuentan los sábados, los domingos ni los festivos |
 | tener por desistido | explicar | daremos por retirada su solicitud |
+| recurso de reposición | explicar | un escrito para pedir al mismo órgano que revise su decisión |
 | sede electrónica | explicar | la web oficial para hacer trámites |
 | token | explicar, si el lector no es técnico | clave temporal de la sesión |
 | improrrogable | sustituir | no se puede ampliar |

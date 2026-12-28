@@ -41,7 +41,9 @@ Después:
 
 ## Antes de empezar
 
-Necesitas Node 20 o una versión posterior.
+Necesitas:
+
+- Node 20 o una versión posterior
 
 ## Pasos
 
@@ -108,7 +110,65 @@ la noche, porque podría ahorrar unos 3000 € al mes.
 
 «Podría» se mantiene: el original no da el ahorro por seguro. Después del texto se avisa: «Falta en el original: quién lo decide y cuándo».
 
-## 5. Oraciones sueltas
+## 5. Una mala noticia
+
+La sanción va en la primera oración y los datos secundarios, al final. El original decía «habiendo usted devuelto fuera de plazo»: ahora se nombra el libro, no a la persona.
+
+Antes:
+
+```text
+Lamentamos comunicarle que, habiendo usted devuelto fuera de plazo el libro con código
+B-2214, y en aplicación del artículo 9 del reglamento aprobado en 2017, la Red Municipal
+de Bibliotecas ha procedido a la suspensión de su carné por un período de 15 días, hasta
+el 30 de abril de 2026, si bien podrá seguir utilizando las salas de lectura. Contra esta
+decisión puede presentar alegaciones hasta el 22 de abril en cualquier biblioteca de la
+Red Municipal de Bibliotecas.
+```
+
+Después:
+
+```text
+Asunto: Hemos suspendido su carné hasta el 30 de abril de 2026
+
+La Red Municipal de Bibliotecas (la red) ha suspendido su carné durante 15 días, hasta
+el 30 de abril de 2026. El motivo es que el libro B-2214 llegó fuera de plazo. Puede
+seguir usando las salas de lectura.
+
+Puede presentar alegaciones contra esta decisión en cualquier biblioteca de la red, como
+muy tarde el **22 de abril**.
+
+Esta suspensión se basa en el artículo 9 del reglamento, aprobado en 2017.
+
+---
+Puede sobrar: el año en que se aprobó el reglamento.
+```
+
+## 6. Dos públicos
+
+Antes:
+
+```text
+El martes 10 se cambia la cerradura del garaje. Los del turno de noche tienen que recoger
+la llave nueva en conserjería ese mismo martes y el resto el miércoles 11, y quien no
+tenga plaza no tiene que hacer nada.
+```
+
+Después:
+
+```text
+Asunto: Nueva cerradura del garaje desde el martes 10
+
+El martes 10 cambia la cerradura del garaje. Recoge la llave nueva en conserjería el
+miércoles 11, salvo si trabajas en el turno de noche.
+
+Si trabajas en el turno de noche, recógela el mismo martes 10.
+
+Si no tienes plaza, no tienes que hacer nada.
+```
+
+El público principal es «el resto», porque es el más numeroso de los que tienen que hacer algo.
+
+## 7. Oraciones sueltas
 
 | Antes | Después | Motivo |
 | --- | --- | --- |
@@ -121,4 +181,6 @@ la noche, porque podría ahorrar unos 3000 € al mes.
 | La fecha no es segura, depende de q el banco conteste. | La fecha no está confirmada: depende de que el banco conteste. | La duda sigue siendo sobre la fecha. |
 | Asistieron unas 2000 personas. | Asistieron unas 2000 personas. | «Muchas personas» perdería el dato. |
 | Borra la carpeta. Atención: se pierden los informes. | Al borrar la carpeta se pierden los informes. Borra la carpeta. | La advertencia va antes y no se añade ningún consejo. |
+| Entra en la web con el código que recibirás por SMS. | Recibirás un código por SMS. Con ese código, entra en la web. | Lo conocido va antes que lo nuevo. |
+| Usted no firmó el formulario. | Falta la firma en el formulario. | Se nombra el fallo, no a la persona. |
 | Revisa el fichero. Después, guarda el documento. | Revisa el archivo. Después, guarda el archivo. | Un concepto, un nombre. |

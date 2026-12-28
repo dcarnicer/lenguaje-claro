@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: denegacion-ayuda
+expected_outcome: |
+  Una carta con «usted» que da la negativa al principio, conserva todos los datos y deja los secundarios al final.

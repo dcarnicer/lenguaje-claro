@@ -1,5 +1,30 @@
 # Cambios
 
+## 1.2.0 (28 de diciembre de 2026)
+
+Novedades:
+
+- **Varios públicos:** qué va primero y cómo se separa lo que hace cada grupo.
+- **Malas noticias:** en qué orden se cuentan y cómo se nombra un fallo sin culpar al lector.
+- **Datos secundarios:** van al final y no se borran.
+- **Avisos del final:** qué falta, qué no está claro, qué puede sobrar y si hace falta una imagen o una versión en lectura fácil.
+- **Imágenes:** cuándo ayudan, dónde van y qué dice su texto alternativo.
+- **Prueba con lectores:** una guía corta, `prueba.md`.
+- **Revisor:** detecta imágenes sin texto alternativo, documentos largos sin índice y fórmulas como «lamentamos comunicarle».
+
+Cambios que afectan a los textos:
+
+- Si se calcula una fecha límite, se conserva la fecha de la que sale.
+- Un nombre largo que se repite lleva una forma corta.
+- Una sigla que solo aparece una vez no se escribe, salvo que se conozca más que el nombre.
+- Los términos en inglés que no están en la tabla se conservan solo en los textos para especialistas.
+- Cada oración empieza por lo que el lector ya sabe.
+- Los documentos de más de 2000 palabras llevan índice.
+
+Corrección del cotejo: un dato que solo está en los avisos del final cuenta como perdido.
+
+Fuentes: esta versión se ha contrastado con un resumen privado de la norma completa. Los detalles están en `norma.md`.
+
 ## 1.1.0 (28 de diciembre de 2026)
 
 Novedades:

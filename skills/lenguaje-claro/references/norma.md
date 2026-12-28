@@ -40,7 +40,7 @@ El artículo 4 fija principios para productos, servicios y entornos, no solo par
 | «organizando la información según su relevancia» | 4.2.a, punto 3.º | «Estructuras»: primero el resultado o la acción |
 | «la diferenciación entre lo fundamental y lo secundario» | 4.2.a, punto 4.º | Títulos, listas y negrita solo en el plazo |
 | «proporcionando advertencias» | 4.2.a, punto 5.º | La advertencia abre el paso al que afecta |
-| «procesos de participación, verificación y seguimiento» | 4.2.g | Sin cubrir: hacen falta personas |
+| «procesos de participación, verificación y seguimiento» | 4.2.g | `prueba.md` explica cómo empezar; hacen falta personas |
 
 ### Cuándo no basta con esta skill
 
@@ -52,7 +52,9 @@ La lectura fácil es otro método, con otra norma, la UNE 153101 (artículo 3.i)
 
 ## Derechos y textos consultados
 
-Esta skill **no se ha hecho con el texto completo de la norma**. AENOR lo vende con derechos reservados y su tienda prohíbe usar las normas en sistemas de inteligencia artificial. La ISO original también se vende, y las condiciones de su plataforma de consulta excluyen el uso con IA. Se han usado el índice y el alcance de una vista previa de la ISO, y materiales públicos que resumen el contenido.
+El texto de la norma **no está en este repositorio**. AENOR lo vende con derechos reservados y su tienda prohíbe usar las normas en sistemas de inteligencia artificial. La ISO original también se vende, y las condiciones de su plataforma de consulta excluyen el uso con IA. Las versiones 1.0.0 y 1.1.0 se hicieron con el índice y el alcance de una vista previa de la ISO, y con materiales públicos que resumen el contenido.
+
+La versión 1.2.0 se ha contrastado además con un **resumen privado de la norma completa**, escrito con otras palabras para uso personal. Sirvió para encontrar dos reglas que chocaban con ella y seis temas sin cubrir. El resumen no se publica, y las reglas y los ejemplos nuevos se han escrito desde cero.
 
 La *Guía panhispánica* se puede leer gratis, pero también tiene los derechos reservados. Prohíbe reproducirla e incorporarla a un sistema informático sin permiso escrito. Por eso aquí se citan sus páginas y no se copian sus textos ni sus ejemplos.
 
@@ -77,21 +79,23 @@ Los números son los apartados del índice de la ISO 24495-1:2023. La segunda co
 
 | Apartado | Tema | Dónde se aplica |
 | --- | --- | --- |
-| 5.1.2 a 5.1.4 | Lectores, propósito y contexto | Paso 1 de «Cómo trabajar» |
+| 5.1.2 a 5.1.4 | Lectores, propósito y contexto | Paso 1 de «Cómo trabajar», «Varios públicos» y «Malas noticias» |
 | 5.1.5 | Tipo de documento | «Estructuras» |
-| 5.1.6 | Contenido necesario | Paso 1 y regla `[falta: el dato]` |
+| 5.1.6 | Contenido necesario | Paso 1, regla `[falta: el dato]` y «Datos secundarios» |
 | 5.2.2 | Estructura para el lector | «Estructuras» |
-| 5.2.3 | Diseño de la información | «Tipografía y formato» |
+| 5.2.3 | Diseño de la información | «Tipografía y formato», con el índice |
 | 5.2.4 | Títulos que anticipan | Títulos con contenido |
-| 5.2.5 | Información complementaria aparte | Incisos y apartados finales |
+| 5.2.5 | Información complementaria aparte | «Datos secundarios» e incisos |
 | 5.3.2 | Palabras conocidas | «Palabras» y `vocabulario.md` |
 | 5.3.3 y 5.3.4 | Oraciones claras y concisas | «Oraciones y párrafos» y revisor |
 | 5.3.5 | Párrafos claros y concisos | «Oraciones y párrafos» y revisor |
-| 5.3.6 | Imágenes y multimedia | Sin cubrir: decide la persona |
-| 5.3.7 | Tono respetuoso | «Voz y tratamiento» |
-| 5.3.8 | Cohesión | Un concepto, un nombre; relación entre ideas |
+| 5.3.6 | Imágenes y multimedia | «Imágenes». El vídeo y el audio están sin cubrir |
+| 5.3.7 | Tono respetuoso | «Voz y tratamiento» y «Malas noticias» |
+| 5.3.8 | Cohesión | Un concepto, un nombre; relación entre ideas; enlace entre oraciones |
 | 5.4.2 | Evaluación durante la redacción | Revisor, cotejo con el original y lista de comprobación |
-| 5.4.3 y 5.4.4 | Evaluación con lectores y seguimiento | Sin cubrir: hacen falta lectores reales |
+| 5.4.3 y 5.4.4 | Evaluación con lectores y seguimiento | `prueba.md` explica cómo; la tienen que hacer personas |
+
+La skill se aparta de la norma en un punto. La norma aconseja quitar lo que el lector no necesita, y la skill lo lleva al final y avisa. Un modelo no puede saber si un dato sobra, y borrar uno necesario es peor que dejar uno de más.
 
 ## La capa del español
 
@@ -118,6 +122,7 @@ Ni la norma ni la guía fijan estos valores. Se han elegido para que el resultad
 - Los límites de palabras y de oraciones.
 - El tuteo por defecto, las estructuras fijas y la prohibición de rayas y emojis.
 - La lista de muletillas y fórmulas de asistente.
+- El orden de «Varios públicos» y de «Malas noticias», y el índice a partir de 2000 palabras.
 - La sección «Fidelidad» y el cotejo con el original. Los modelos cambian cifras y fechas al simplificar: lo describe el [equipo de Cardiff en CLEARS 2025](https://arxiv.org/abs/2508.03240), una competición de lenguaje claro en español.
 - El índice INFLESZ, una medida de legibilidad para el español. Es orientativo: no lo persigas acortando palabras.
 
@@ -139,6 +144,7 @@ Los textos tienen una licencia que no permite usos comerciales (CC BY-NC-SA 4.0)
 - [Los cuatro principios y las partes de la norma, International Plain Language Federation](https://www.iplfederation.org/advancing-standards)
 - [«Escribir claro en la Administración», taller de Miguel Ángel Candel-Mora, Universitat Politècnica de València](https://portal.edu.gva.es/llenguatgeclar/wp-content/uploads/sites/2012/2026/08/Normas-UNE-lenguaje-claro.pdf)
 - [Real Decreto 707/2026, BOE](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-18509)
+- [«La comunicació clara no s’improvisa», de Anna Llobet Solé (TERMCAT), con licencia CC BY 4.0](https://eapc-rld.blog.gencat.cat/2024/11/14/la-comunicacio-clara-no-simprovisa-la-norma-une-iso-24495-1-en-catala-anna-llobet-sole/)
 - [LengClaro2023, corpus y artículo](https://arxiv.org/abs/2506.05927)
 - [Guía panhispánica de lenguaje claro y accesible, RAE y ASALE](https://www.rae.es/sites/default/files/2025-10/Gu%C3%ADa%20panhisp%C3%A1nica%20de%20lenguaje%20claro%20y%20accesible.pdf)
 - [«La claridad como derecho», de Franganillo y García-Asensio](https://franganillo.es/iso-24495-1.pdf)

@@ -84,5 +84,11 @@ class Programa(unittest.TestCase):
             self.assertEqual([salida(a, b), salida(a, c), salida(a, Path(carpeta) / "no.md")], [0, 1, 2])
 
 
+    def test_los_avisos_del_final_no_cuentan(self):
+        original = "Llama el 5 de marzo. Hubo 37 ofertas."
+        self.assertEqual([h["dato"] for h in comparar(original, "Llama el 5 de marzo.\n\n---\nPuede sobrar: las 37 ofertas.") if h["nivel"] == "error"], ["37"])
+        self.assertEqual([h for h in comparar(original, "Llama el 5 de marzo.\n\n---\n\nHubo 37 ofertas.") if h["nivel"] == "error"], [])
+
+
 if __name__ == "__main__":
     unittest.main()

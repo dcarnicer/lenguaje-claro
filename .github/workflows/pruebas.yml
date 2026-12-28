@@ -26,7 +26,8 @@ jobs:
       - name: Revisar los documentos del proyecto
         run: |
           for f in README.md CONTRIBUTING.md CHANGELOG.md resultados/README.md \
-                   skills/lenguaje-claro/SKILL.md skills/lenguaje-claro/references/norma.md output-styles/lenguaje-claro.md; do
+                   skills/lenguaje-claro/SKILL.md skills/lenguaje-claro/references/norma.md \
+                   skills/lenguaje-claro/references/prueba.md output-styles/lenguaje-claro.md; do
             echo "== $f"
             python skills/lenguaje-claro/scripts/revisar.py "$f" || exit 1
           done
