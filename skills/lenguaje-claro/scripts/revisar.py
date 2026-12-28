@@ -27,7 +27,7 @@ VOCABULARIO = Path(__file__).resolve().parent.parent / "references" / "vocabular
 PALABRA = re.compile(r"[^\W_]+(?:[-'’./][^\W_]+)*")
 ABREVIATURAS = re.compile(
     r"\b(?:[Pp]\. ?ej|[Ss]r|[Ss]ra|[Ss]res|[Dd]r|[Dd]ra|[Aa]rts?|[Nn]úm|[Pp]ágs?|[Aa]prox|[Rr]ef|[Vv]ol|[Cc]ap|[UuVv]ds?|[Dd]ña|EE|UU"
-    r"|[A-ZÑ]|[np](?=\.\s*\d))\."
+    r"|(?<!opción )(?<!plan )(?<!grupo )(?<!tipo )(?<!fase )(?<!anexo )[A-ZÑ]|[np](?=\.\s*\d))\."
 )
 FIN_ORACION = re.compile(r"(?<=[.!?…])[»)\]]*\s+(?=[«¿¡(\[]*[A-ZÁÉÍÓÚÜÑ0-9])")
 EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2B55]")
@@ -40,6 +40,8 @@ PASIVA = re.compile(
     re.I,
 )
 NO_PASIVA = {"adecuado", "adecuada", "adecuados", "adecuadas", "debido", "debida", "demasiado", "sido"}
+HABER = re.compile(r"\b(?:he|has|ha|hemos|habéis|han|hab\w+)\s+$", re.I)
+SIGLA = re.compile(r"(?<![\w/.-])(?![KMGT]B\b)[A-ZÁÉÍÓÚÑ]{2,6}(?![\w/]|-\w|\s?\d|\.\w)")
 PLURAL = re.compile(r"\b(?:vosotr[oa]s|vuestr[oa]s?|\w{2,}[áé]is)\b", re.I)
 MARCAS_TU = re.compile(r"\b(tú|tu|tus|ti|contigo|puedes|debes|tienes|quieres|necesitas)\b", re.I)
 MARCAS_USTED = re.compile(r"\b(usted|ustedes|uds?\.|vds?\.|le informamos|les informamos|le rogamos)(?!\w)", re.I)
@@ -61,10 +63,15 @@ def cargar_vocabulario(ruta=VOCABULARIO):
 
 def cargar_protegidos(ruta=VOCABULARIO):
     """Patrón con los nombres de «Nombres protegidos». Distingue mayúsculas."""
-    seccion = re.search(r"^## Nombres protegidos\n(.*?)(?=^## |\Z)", ruta.read_text(encoding="utf-8-sig"), re.S | re.M)
-    lineas = [l[2:] for l in (seccion.group(1) if seccion else "").splitlines() if l.startswith("- ")]
-    nombres = sorted((n.strip() for l in lineas for n in l.split(";") if n.strip()), key=len, reverse=True)
+    nombres = sorted((n for grupo in cargar_lista("Nombres protegidos", ruta) for n in grupo), key=len, reverse=True)
     return re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, nombres)) + r")(?!\w)") if nombres else None
+
+
+def cargar_lista(titulo, ruta=VOCABULARIO):
+    """Elementos de lista de un apartado de vocabulario.md, separados por «;»."""
+    seccion = re.search(rf"^## {titulo}\n(.*?)(?=^## |\Z)", ruta.read_text(encoding="utf-8-sig"), re.S | re.M)
+    lineas = [l[2:] for l in (seccion.group(1) if seccion else "").splitlines() if l.startswith("- ")]
+    return [[e.strip() for e in l.split(";") if e.strip()] for l in lineas]
 
 
 def _patron(forma):
@@ -178,6 +185,8 @@ def revisar(texto, reglas=None):
             sin_citas = protegidos.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), sin_citas)
         for seccion, usa, nivel, patron in reglas:
             for m in patron.finditer(sin_citas):
+                if m.group(0).lower() == "dicho" and HABER.search(sin_citas[:m.start()]):
+                    continue  # «ha dicho» es el verbo «decir»
                 anotar(nivel, seccion, base, bloque, m.start(), m.group(0), f"usa: {usa}")
 
         for patron, regla, consejo in (
@@ -240,6 +249,27 @@ def revisar(texto, reglas=None):
     if tu and usted:
         anotar("error", "tratamiento", usted[0], usted[1], usted[2].start(), usted[2].group(0),
                f"mezclas tú («{tu[2].group(0)}», línea {tu[0]}) y usted; elige uno")
+
+    for grupo in cargar_lista("Sinónimos que no se mezclan"):
+        usados = []
+        for variantes in grupo:
+            patron = re.compile("|".join(_patron(v.strip()) for v in variantes.split(",")), re.I)
+            uso = next(((b, t, m) for b, t in prosa for m in [patron.search(t)] if m), None)
+            if uso:
+                usados.append(uso)
+        if len(usados) > 1:
+            usados.sort(key=lambda u: (u[0], u[2].start()))
+            b, t, m = usados[1]
+            anotar("aviso", "sinónimos", b, t, m.start(), m.group(0),
+                   f"si es lo mismo que «{usados[0][2].group(0)}» (línea {usados[0][0]}), usa siempre la misma palabra")
+
+    conocidas = {s for grupo in cargar_lista("Siglas conocidas") for s in grupo}
+    entero = "\n".join(t for _, t in prosa)
+    for sigla in dict.fromkeys(SIGLA.findall(entero)):
+        explicada = re.search(rf"\({sigla}\)|(?<!\w){sigla}\s*\(", entero)
+        if sigla not in conocidas and not explicada and not re.fullmatch("[IVXLC]+", sigla):
+            b, t = next((b, t) for b, t in prosa if re.search(rf"(?<!\w){sigla}(?!\w)", t))
+            anotar("aviso", "siglas", b, t, t.find(sigla), sigla, "desarróllala la primera vez, si el lector no la conoce")
 
     media = sum(largos) / len(largos) if largos else 0
     if len(largos) >= 5 and media > MEDIA_PALABRAS_ORACION:

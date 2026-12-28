@@ -1,5 +1,9 @@
 # Resultados
 
+Hay dos pruebas. La primera compara los textos con la skill y sin ella. La segunda compara dos versiones de la skill.
+
+## Con la skill y sin ella
+
 Estas pruebas miden si varios modelos escriben de forma más parecida cuando usan la skill.
 
 | Encargo | Similitud sin skill | Similitud con skill | Errores sin skill | Errores con skill |
@@ -15,24 +19,59 @@ Estas pruebas miden si varios modelos escriben de forma más parecida cuando usa
 
 La similitud media sube de 0,51 a 0,68. Donde más mejora es en el procedimiento técnico (de 0,54 a 0,85), y donde menos, en el resumen de reunión (de 0,65 a 0,66).
 
-## Qué mide cada columna
+### Qué mide cada columna
 
 - **Similitud:** compara las palabras de dos textos y su orden. Va de 0 (nada en común) a 1 (idénticos). La tabla da la media de todas las parejas de modelos.
 - **Errores:** media de errores por texto que encuentra el revisor de la skill.
 
-## Cómo se ha hecho
+### Cómo se ha hecho
 
 - **Modelos:** DeepSeek v4.1 Flash, Kimi K3.1 Pro y Gemini 4 Argon, ejecutados con opencode el 28 de diciembre de 2026.
 - **Encargos:** los siete de la carpeta [evals](../evals). Los nombres, las empresas y las cifras son inventados.
-- **Con skill:** el modelo lee la skill y puede pasar el revisor. Después de la prueba solo ha cambiado un detalle del revisor: ya no confunde las imágenes de Markdown con exclamaciones.
+- **Con skill:** el modelo lee la versión 1.0.0 de la skill y puede pasar el revisor. Después de la prueba solo ha cambiado un detalle del revisor: ya no confunde las imágenes de Markdown con exclamaciones.
 - **Sin skill:** el modelo recibe el mismo encargo y la instrucción de no usar skills.
 
 Los textos completos están en la carpeta [textos](textos). Para repetir el cálculo, ejecuta `python resultados/similitud.py`.
+
+## La versión 1.1.0 frente a la 1.0.0
+
+Tres modelos de Claude (Haiku, Sonnet y Opus) han escrito los mismos encargos con cada versión:
+
+| Encargo | Similitud con la 1.0.0 | Similitud con la 1.1.0 |
+| --- | --- | --- |
+| acta-reunion | 0,77 | 0,87 |
+| acta-vecinos | 0,71 | 0,75 |
+| aviso-administrativo | 0,80 | 0,75 |
+| correo-corte | 0,73 | 0,79 |
+| informe-incidencia | 0,77 | 0,81 |
+| informe-proveedores | 0,42 | 0,57 |
+| informe-vehiculos | 0,43 | 0,46 |
+| politica-teletrabajo | 0,60 | 0,64 |
+| procedimiento-tecnico | 0,78 | 0,79 |
+| **Media** | 0,67 | 0,72 |
+
+- **Lo que mejora:** ocho de los nueve encargos, sobre todo la comparativa de proveedores y el resumen de reunión.
+- **Lo que empeora:** el aviso administrativo. El original usa «aportar» y «presentar» para lo mismo, y los modelos siguen sin elegir igual.
+- **Lo que sigue flojo:** los informes que comparan opciones. Cada modelo elige qué datos destaca.
+- **Errores y datos:** ningún texto tiene errores del revisor ni datos perdidos según el cotejo, con ninguna de las dos versiones.
+
+Los encargos `acta-vecinos` e `informe-vehiculos` son nuevos. Se escribieron después de los primeros cambios, para probar la skill con textos que no la habían inspirado. Mejoran menos que los demás: 0,04 y 0,03.
+
+Entre las dos versiones hubo una intermedia, con una media de 0,73. La diferencia con la final está dentro de lo que cambia de una ejecución a otra. Después de medir se aclararon cuatro detalles: las listas cortas, la negrita, la situación actual en las tablas y qué es una decisión pendiente. También se añadió la definición legal de lenguaje claro. El efecto de estos cambios no se ha medido.
+
+Para repetir el cálculo, ejecuta `python resultados/similitud.py claude-1.0.0 claude-1.1.0`.
+
+## La prueba del cotejo
+
+Se cambiaron a propósito 129 cifras en los 21 textos escritos con la skill, de una en una. `comparar.py` detectó 126. Las tres que faltan son un «1» que el programa confunde con el artículo «una». En los 42 textos sin cambios no dio ningún error falso.
+
+El programa se ajustó con estos mismos textos. En las 14 adaptaciones de LengClaro2023, que no se usaron para diseñarlo, señaló datos perdidos en dos. En una faltaban de verdad las cifras de una tabla. En la otra, faltaba un «tres» sin importancia.
 
 ## Límites
 
 - El revisor no detecta errores de contenido. En el resumen de reunión, DeepSeek dice que «el retraso no es seguro», cuando lo que no es seguro es la nueva fecha. En la política de teletrabajo, expresa de forma confusa el límite del 50 %.
 - También se probó GLM 5.4, pero el límite de uso de la cuenta se agotó antes de que terminara y sus textos no se incluyen. Ese corte afectó además a dos sesiones de Kimi y Gemini cuando ya habían guardado sus textos.
+- En la segunda prueba, cada agente escribió los nueve encargos en una misma sesión, así que un texto pudo influir en el siguiente.
 - Hay una sola ejecución por modelo y condición. Otra ejecución daría cifras algo distintas.
 - Parte de las reglas y del vocabulario se ajustó con estos mismos encargos, así que con otros textos el efecto puede ser menor.
 - La similitud no mide la calidad: dos textos iguales pueden ser igual de malos. Los criterios de contenido están en `evals`.

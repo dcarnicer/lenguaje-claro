@@ -21,10 +21,12 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Probar el revisor
         run: python tests/test_revisar.py
+      - name: Probar el cotejo
+        run: python tests/test_comparar.py
       - name: Revisar los documentos del proyecto
         run: |
           for f in README.md CONTRIBUTING.md CHANGELOG.md resultados/README.md \
-                   skills/lenguaje-claro/SKILL.md skills/lenguaje-claro/references/norma.md; do
+                   skills/lenguaje-claro/SKILL.md skills/lenguaje-claro/references/norma.md output-styles/lenguaje-claro.md; do
             echo "== $f"
             python skills/lenguaje-claro/scripts/revisar.py "$f" || exit 1
           done

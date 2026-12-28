@@ -1,10 +1,11 @@
 """Pruebas del revisor. Ejecuta: python tests/test_revisar.py"""
+import re
 import sys
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "skills/lenguaje-claro/scripts"))
-from revisar import bloques, cargar_vocabulario, oraciones, revisar, silabas
+from revisar import bloques, cargar_lista, cargar_vocabulario, oraciones, revisar, silabas
 
 
 def reglas(texto, nivel=None):
@@ -55,6 +56,26 @@ class Revisor(unittest.TestCase):
     def test_asumir_solo_como_suponer(self):
         self.assertEqual(reglas("Atención al cliente no puede asumir las llamadas."), [])
         self.assertIn("anglicismos y calcos", reglas("Asumimos que el banco contestará."))
+
+    def test_dicho_como_verbo(self):
+        self.assertEqual(reglas("El ayuntamiento ha dicho que no."), [])
+        self.assertIn("burocratismos", reglas("Se revisará dicho contrato."))
+
+    def test_letra_de_opcion_no_es_abreviatura(self):
+        self.assertEqual(len(oraciones("Recomiendo la opción B. Es más barata.")), 2)
+
+    def test_sinonimos_mezclados(self):
+        self.assertIn("sinónimos", reglas("Comprueba la clave.\n\nVerifica el correo.", "aviso"))
+        self.assertEqual(reglas("Comprueba la clave.\n\nComprueba el correo."), [])
+
+    def test_siglas_sin_explicar(self):
+        self.assertIn("siglas", reglas("Pide la TSE en la web.", "aviso"))
+        self.assertEqual(reglas("Pide la tarjeta sanitaria europea (TSE). La TSE es gratis. Ocupa 5 MB en PDF."), [])
+
+    def test_las_siglas_conocidas_coinciden_con_la_skill(self):
+        skill = (Path(__file__).parents[1] / "skills/lenguaje-claro/SKILL.md").read_text(encoding="utf-8")
+        fila = next(l for l in skill.splitlines() if l.startswith("| Siglas que no se desarrollan"))
+        self.assertEqual(set(re.findall(r"\b[A-Z]{2,}\b", fila)), {s for g in cargar_lista("Siglas conocidas") for s in g})
 
     def test_imagen_no_es_exclamacion(self):
         self.assertEqual(reglas("![Pruebas](https://ejemplo.es/a.svg) [![Licencia](b.svg)](LICENSE)"), [])

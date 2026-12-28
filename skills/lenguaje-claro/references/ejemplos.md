@@ -118,4 +118,7 @@ la noche, porque podría ahorrar unos 3000 € al mes.
 | El cliente —que ya había avisado— canceló el pedido. | El cliente ya había avisado y canceló el pedido. | Inciso con rayas. |
 | Podría ser posible que quizá falle la red. | Puede que falle la red. | Una sola marca de duda. |
 | Reinicia el servicio si la memoria supera el 90 %. | Si la memoria supera el 90 %, reinicia el servicio. | La condición va antes. |
+| La fecha no es segura, depende de q el banco conteste. | La fecha no está confirmada: depende de que el banco conteste. | La duda sigue siendo sobre la fecha. |
+| Asistieron unas 2000 personas. | Asistieron unas 2000 personas. | «Muchas personas» perdería el dato. |
+| Borra la carpeta. Atención: se pierden los informes. | Al borrar la carpeta se pierden los informes. Borra la carpeta. | La advertencia va antes y no se añade ningún consejo. |
 | Revisa el fichero. Después, guarda el documento. | Revisa el archivo. Después, guarda el archivo. | Un concepto, un nombre. |

@@ -1,4 +1,9 @@
-"""Compara los textos de `textos/` y escribe la tabla de resultados. Uso: python resultados/similitud.py"""
+"""Compara los textos de dos carpetas de `textos/` y escribe la tabla de resultados.
+
+Uso:
+    python resultados/similitud.py                               sin la skill y con la skill
+    python resultados/similitud.py claude-1.0.0 claude-1.1.0     dos versiones de la skill
+"""
 import difflib
 import itertools
 import re
@@ -22,15 +27,16 @@ def medir(condicion, caso, vocabulario):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     vocabulario = cargar_vocabulario()
-    casos = sorted(p.stem for p in next((AQUI / "textos/sin-skill").iterdir()).glob("*.md"))
+    antes, despues = sys.argv[1:3] if len(sys.argv) > 2 else ("sin-skill", "con-skill")
+    casos = sorted(p.stem for p in next((AQUI / "textos" / antes).iterdir()).glob("*.md"))
     decimal = lambda n, d: f"{n:.{d}f}".replace(".", ",")
-    print("| Encargo | Similitud sin skill | Similitud con skill | Errores sin skill | Errores con skill |")
+    print(f"| Encargo | Similitud {antes} | Similitud {despues} | Errores {antes} | Errores {despues} |")
     print("| --- | --- | --- | --- | --- |")
     filas = []
     for caso in casos:
-        (s0, e0, n0), (s1, e1, n1) = (medir(c, caso, vocabulario) for c in ("sin-skill", "con-skill"))
+        (s0, e0, n0), (s1, e1, n1) = (medir(c, caso, vocabulario) for c in (antes, despues))
         if n0 != n1:
-            sys.exit(f"{caso}: {n0} textos sin skill y {n1} con skill")
+            sys.exit(f"{caso}: {n0} textos en {antes} y {n1} en {despues}")
         filas.append((s0, s1, e0, e1))
         print(f"| {caso} | {decimal(s0, 2)} | {decimal(s1, 2)} | {decimal(e0, 1)} | {decimal(e1, 1)} |")
     m = [sum(c) / len(filas) for c in zip(*filas)]

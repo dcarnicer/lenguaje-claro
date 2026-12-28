@@ -4,6 +4,10 @@
 
 Una skill para que los agentes de IA escriban en español claro y con el mismo estilo, sea cual sea el modelo. Sigue los principios de la UNE-ISO 24495-1:2024, la norma española de lenguaje claro.
 
+Parte de la definición del [Real Decreto 707/2026](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-18509), que recomienda esa norma:
+
+> Comunicación que prioriza a las personas lectoras y considera lo que quieren y necesitan saber; el nivel de interés, su experiencia y alfabetización; y el contexto en el que utilizarán el documento. Garantiza que las personas lectoras puedan encontrar lo que necesitan, comprenderlo y utilizarlo.
+
 *An Agent Skill for consistent plain-language writing in European Spanish, based on the principles of ISO 24495-1.*
 
 ## El problema
@@ -75,19 +79,25 @@ Pide un texto en español o pega uno que quieras mejorar:
 - «Reescribe este aviso para que lo entienda cualquiera».
 - «Quita la jerga de este informe».
 
-Un agente carga la skill cuando cree que hace falta. Para que la use siempre, añade esta línea a `CLAUDE.md`, a `AGENTS.md` o al archivo de instrucciones de tu agente:
+### Tener el estilo siempre activo
 
-```markdown
-Aplica la skill `lenguaje-claro` a todo texto en español que vaya a leer una persona.
-```
+Un agente carga la skill solo cuando cree que hace falta. Si quieres el mismo estilo en todas las respuestas, activa la versión corta de las reglas:
+
+- **En Claude Code:** instala el plugin y añade `"outputStyle": "lenguaje-claro:Lenguaje claro"` a `~/.claude/settings.json`. También puedes elegirlo en `/config`, en el apartado `Output style`.
+- **En opencode y otros agentes:** copia el texto de [`output-styles/lenguaje-claro.md`](output-styles/lenguaje-claro.md), sin la cabecera, en `AGENTS.md` o en el archivo de instrucciones de tu agente.
+
+La versión corta ocupa menos de 400 palabras. Para documentos, correos y avisos, remite a la skill completa.
 
 ## Cómo consigue un estilo estable
 
 - **Decisiones cerradas:** donde el español admite varias opciones, [SKILL.md](skills/lenguaje-claro/SKILL.md) elige una. Por ejemplo, «30 segundos» y nunca «30 s».
-- **Estructuras fijas:** cada tipo de texto tiene sus apartados y su orden. Hay seis: informe de trabajo, procedimiento, informe, resumen de reunión, correo y aviso.
+- **Estructuras fijas:** cada tipo de texto tiene sus apartados y su orden. Hay siete: informe de trabajo, procedimiento, informe, resumen de reunión, correo, aviso y comunicación interna.
 - **Un revisor automático:** [revisar.py](skills/lenguaje-claro/scripts/revisar.py) aplica las mismas reglas a todos los textos, los escriba quien los escriba.
+- **Un cotejo con el original:** [comparar.py](skills/lenguaje-claro/scripts/comparar.py) busca los datos que se han perdido al reescribir.
 
-El revisor necesita Python 3.10 o posterior y ninguna biblioteca más:
+Los dos programas necesitan Python 3.10 o posterior y ninguna biblioteca más.
+
+### Revisar el estilo
 
 ```text
 $ python skills/lenguaje-claro/scripts/revisar.py texto.md
@@ -97,6 +107,19 @@ $ python skills/lenguaje-claro/scripts/revisar.py texto.md
 ```
 
 Si encuentra errores, termina con el código 1. Así puedes usarlo en una integración continua.
+
+### Comprobar que no se pierde nada
+
+Al simplificar, los modelos a veces cambian una cifra o convierten una duda en una afirmación. El cotejo compara los dos textos y reconoce el mismo dato escrito de otra forma, como «14.500€» y «14 500 €»:
+
+```text
+$ python skills/lenguaje-claro/scripts/comparar.py original.md reescrito.md
+error  fecha perdida: 5 de marzo  ->  recupera la fecha
+error  número perdido: 2000  ->  recupera la cifra; no la cambies por «varios» o «muchos»
+aviso  duda perdida: Puede que falle.  ->  comprueba que el texto nuevo dice lo mismo
+```
+
+En una prueba con 129 cifras cambiadas a propósito, detectó 126. No detecta un cambio de sentido: si el texto nuevo usa los mismos datos para decir otra cosa, hay que leerlo.
 
 ## Resultados
 
@@ -113,7 +136,9 @@ Con la skill, los textos de DeepSeek, Kimi y Gemini se parecen más entre sí en
 | Procedimiento técnico | 0,54 | 0,85 |
 | **Media** | 0,51 | 0,68 |
 
-La mejora es desigual: casi no se nota en el resumen de reunión y es grande en el procedimiento técnico. Hay una sola ejecución por modelo, y parte de las reglas se ajustó con estos mismos encargos. En [resultados](resultados/README.md) están el método, los límites y los 42 textos completos.
+La mejora es desigual: casi no se nota en el resumen de reunión y es grande en el procedimiento técnico. Hay una sola ejecución por modelo, y parte de las reglas se ajustó con estos mismos encargos. La tabla corresponde a la versión 1.0.0. La 1.1.0 se ha comparado con ella en nueve encargos y con tres modelos de Claude: la similitud media sube de 0,67 a 0,72. Mejora en ocho encargos y empeora en uno, el aviso administrativo.
+
+En [resultados](resultados/README.md) están el método, los límites y todos los textos.
 
 ## Adaptar la skill a tu organización
 
@@ -128,11 +153,11 @@ Edita [vocabulario.md](skills/lenguaje-claro/references/vocabulario.md). El mode
 - **Proyecto independiente:** no tiene relación con ISO, UNE, AENOR, la RAE ni la ASALE.
 - **Sin texto de la norma:** la norma tiene derechos de autor y se vende en [AENOR](https://tienda.aenor.com/p/norma-une-iso-24495-1-2024-n0072523), que prohíbe usarla en sistemas de IA. La skill se apoya en los principios públicos y los explica con palabras propias.
 - **Sin texto de la guía de la RAE:** la *Guía panhispánica de lenguaje claro y accesible* también tiene los derechos reservados. Aquí solo se citan sus páginas.
-- **No garantiza que el contenido sea correcto:** el revisor mira el estilo, no los datos. Compara siempre el texto con el original.
+- **No garantiza que el contenido sea correcto:** el cotejo encuentra datos perdidos, pero no un cambio de sentido. Compara siempre el texto con el original.
 - **No certifica nada:** no digas que un texto «cumple la norma» por haber usado esta skill. La norma pide evaluar los documentos con lectores reales.
 - **No sirve para todo:** no cubre textos literarios, lectura fácil ni otras variantes del español.
 
-En [norma.md](skills/lenguaje-claro/references/norma.md) puedes ver qué parte de la norma cubre cada regla y qué fuentes se han consultado.
+En [norma.md](skills/lenguaje-claro/references/norma.md) puedes ver qué parte de la norma cubre cada regla qué fuentes se han consultado y cómo trabajan otros proyectos. También indica qué reglas se apoyan en el Real Decreto 707/2026 y qué documentos exigen lectura fácil.
 
 ## Colaborar
 

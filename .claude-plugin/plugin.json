@@ -1,7 +1,7 @@
 {
   "name": "lenguaje-claro",
   "description": "Prosa clara y consistente en español de España, sea cual sea el agente o el modelo. Sigue los principios de la UNE-ISO 24495-1:2024.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": { "name": "Dabi", "url": "https://github.com/dcarnicer" },
   "homepage": "https://github.com/dcarnicer/lenguaje-claro",
   "repository": "https://github.com/dcarnicer/lenguaje-claro",

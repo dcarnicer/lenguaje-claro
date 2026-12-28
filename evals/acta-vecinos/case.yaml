@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: acta-vecinos
+expected_outcome: |
+  Un acta que dice qué se ha aprobado, qué se ha descartado y qué queda pendiente.

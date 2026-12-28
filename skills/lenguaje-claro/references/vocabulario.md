@@ -167,6 +167,24 @@ Esta tabla es la única fuente del vocabulario: la lees tú y la aplica `scripts
 | período; períodos | periodo | error |
 | nº; núm. | n.º | error |
 
+## Sinónimos que no se mezclan
+
+El revisor avisa si un texto usa dos palabras del mismo grupo, porque el lector puede creer que son dos cosas. Los grupos ocupan una línea, las palabras se separan con `;` y las formas de una misma palabra, con comas.
+
+- comprobar, compruebe*, comprueba*, comprobad*; verific*; corrobor*
+- eliminar, elimin*; borrar, borra, borre, borrad*; suprim*
+- solicitud, solicitudes; petición, peticiones; instancia, instancias
+- enviar, envía*, envíe*, enviad*; remitir, remite*, remita*, remitid*; mandar, manda, mande, mandad*
+- plantilla; empleado, empleados, empleada, empleadas; trabajador, trabajadores, trabajadora*; colaborador, colaboradores, colaboradora*
+- importe, importes; cuantía, cuantías
+- incidencia, incidencias; incidente, incidentes
+
+## Siglas conocidas
+
+Estas siglas no se desarrollan. Añade las que tus lectores ya conocen.
+
+- API; CSV; DNI; HTML; HTTP; IA; IVA; JSON; NIF; PDF; PIN; SMS; SQL; URL; VPN
+
 ## Nombres protegidos
 
 El revisor no mira estos nombres de productos y funciones. Añade los de tu organización, separados con `;`.

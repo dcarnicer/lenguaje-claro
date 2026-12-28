@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: informe-vehiculos
+expected_outcome: |
+  Un informe que recomienda el renting, compara las opciones y separa lo confirmado de lo dudoso.

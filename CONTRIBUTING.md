@@ -9,14 +9,14 @@ Puedes ayudar de tres formas:
 ## Criterios
 
 - **Una sola opción:** una regla que admite dos respuestas no ayuda a escribir igual.
-- **Sin textos ajenos:** no copies la norma UNE-ISO ni la guía de la RAE. Cita el apartado o la página y explica la idea con tus palabras.
+- **Sin textos ajenos:** no copies la norma UNE-ISO ni la guía de la RAE. Cita el apartado o la página y explica la idea con tus palabras. Tampoco envíes un resumen completo de la norma. El texto de las leyes sí se puede copiar.
 - **Sin datos reales:** usa nombres y cifras inventados en los ejemplos y en los casos de prueba.
 
 ## Cambiar la skill
 
 1. Edita el archivo que corresponda dentro de `skills/lenguaje-claro`.
-2. Si cambias el revisor o el vocabulario, añade una prueba en `tests/test_revisar.py`.
-3. Ejecuta `python tests/test_revisar.py`.
+2. Si cambias el revisor o el vocabulario, añade una prueba en `tests/test_revisar.py`. Si cambias el cotejo, añádela en `tests/test_comparar.py`.
+3. Ejecuta los dos archivos de pruebas.
 4. Pasa el revisor a los documentos que hayas tocado.
 5. Si cambias una regla de estilo, repite los casos de `evals` con dos o más modelos.
 6. Abre una pull request y explica qué cambia en los textos.
